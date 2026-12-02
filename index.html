@@ -1402,7 +1402,7 @@ const WORKOUT_TEMPLATES = {
   "1a": {
     label: "Phase 1a: Movement Foundation — Positional Exposure (Weeks 1–8)",
     defaultSets: 2,
-    rotationOrder: ["lower_1a", "upper_1a_a", "long_run", "skill_sweep", "mobility"],
+    rotationOrder: ["lower_1a", "upper_1a", "long_run", "skill_sweep", "mobility"],
     sessions: {
       "lower_1a": {
         id: "lower_1a",
@@ -1433,44 +1433,27 @@ const WORKOUT_TEMPLATES = {
           { name: "3-Angle Deficit Jefferson Curl (Center; 45° Rotated Unloaded/Removed)", pair: "Last — Straight", sets: 2, defaultReps: "5", defaultHold: "25", cue: "Always last; light load only! 4 reps: 5s slow segmental curl down -> 4s pause", holdCue: "Rep 5: 25–30s relaxed bottom hang (rotated 45° sets unloaded or skipped)" }
         ]
       },
-      "upper_1a_a": {
-        id: "upper_1a_a",
-        name: "Tue (Rot 2): Upper A — Pull/Dip, Arms & Cuff/Plank (~38m)",
+      "upper_1a": {
+        id: "upper_1a",
+        name: "Tue (Rot 2): Upper (Combined — 4 Planes + Tendon & Core, ~50m)",
         category: "Tendon & Mobility (Upper)",
         legHeavy: false,
         warmups: [
           { name: "KB Halo + Rotational Press & Plyo Push-Up", pair: "Warm-Up 1", sets: 2, defaultReps: "5/side + 6", cue: "5 Halos/side + 5 Rotational Presses/side + 6 Plyo Push-Ups" },
-          { name: "Band / Bar Scapular Pulls, Dislocates & Skin-the-Cat Prep", pair: "Warm-Up 2 (STC)", sets: 2, defaultReps: "8 + 2–3 STC", cue: "8 Scapular Pulls + 8 Band/Dowel Dislocates + 2–3 Controlled Skin-the-Cats (15–20s German Hang; feet-assisted if needed)" },
+          { name: "Band / Bar Scapular Pulls, Dislocates & Skin-the-Cat Prep", pair: "Warm-Up 2 (STC)", sets: 2, defaultReps: "8 + 2 STC", cue: "8 Scapular Pulls + 8 Band/Dowel Dislocates + 2 Controlled Skin-the-Cats (keep warm-up holds brief so grip stays fresh for Pull-Ups!)" },
           { name: "Freestanding Straight Handstand", pair: "Optional (~5m)", sets: 1, defaultReps: "5 min", cue: "Optional ~5 min sub-maximal kick-ups / holds (or do at home on rest days)" }
         ],
         exercises: [
-          { name: "Weighted Pull-Up / Chin-Up", pair: "Pair A1", sets: 2, defaultReps: "4", defaultHold: "20", cue: "4 reps: 4s eccentric -> 3–4s pause in 95% active hang", holdCue: "Rep 5: Drop weight -> 20–30s two-arm hang" },
-          { name: "Weighted Deep Dip (Rings or Bars)", pair: "Pair A2", sets: 2, defaultReps: "4", defaultHold: "20", cue: "4 reps: 4s eccentric -> 4s pause at deep extension (build at BW first)", holdCue: "Rep 5: 20–25s active hold at bottom stretch" },
-          { name: "Barbell / EZ-Bar Preacher Curl (or KB Supinated Curl)", pair: "Pair C1", sets: 2, defaultReps: "4", defaultHold: "20", cue: "4 reps: 4s eccentric -> 3–4s pause at 95% elbow extension", holdCue: "Rep 5: 20–25s hold at 95% extension (zero bounce)" },
-          { name: "Barbell / KB Pullover (or Overhead Triceps Extension)", pair: "Pair C2", sets: 2, defaultReps: "4", defaultHold: "20", cue: "4 reps: 4s eccentric -> 4s pause at max overhead lat/triceps stretch", holdCue: "Rep 5: 20–25s active hold at max overhead stretch (ribs stacked)" },
-          { name: "Knee-Supported Seated KB / Plate External Rotation", pair: "Pair E1", sets: 2, defaultReps: "4/side", defaultHold: "20", cue: "4 reps/side: 4s eccentric across torso into internal rotation -> 4s pause", holdCue: "Rep 5: 20–25s active hover 1 inch above bottom stretch" },
-          { name: "Side-Lying KB / Plate Internal Rotation", pair: "Pair E2", sets: 2, defaultReps: "4/side", defaultHold: "20", cue: "4 reps/side: 4s eccentric into external rotation stretch -> 4s pause", holdCue: "Rep 5: 20–25s active hold at end-range stretch" },
-          { name: "Heavy Hand Gripper / Captains of Crush (Crush Grip)", pair: "Pair F1", sets: 2, defaultReps: "4/hand", defaultHold: "15", cue: "4 reps/hand: Crush to close -> 2s squeeze -> 4s slow eccentric opening", holdCue: "Rep 5: 15–20s closed crush hold + 20s open-hand stretch" },
-          { name: "Front Plank / RKC Plank or Hollow-Body Hold", pair: "Pair F2 (Core)", sets: 2, defaultReps: "35s hold", defaultHold: "35", cue: "4 breath cycles max-tension RKC brace — or tap ⇄ Alt for Sit-Up (Strict / Ab-Mat / Weighted or Decline)", holdCue: "Hold: 30–45s strict RKC plank or hollow-body hold" }
-        ]
-      },
-      "upper_1a_b": {
-        id: "upper_1a_b",
-        name: "Tue (Rot 2): Upper B — Row/Push, Pike/Trap-3 & Forearm/Core (~35m)",
-        category: "Tendon & Mobility (Upper)",
-        legHeavy: false,
-        warmups: [
-          { name: "KB Halo + Rotational Press & Plyo Push-Up", pair: "Warm-Up 1", sets: 2, defaultReps: "5/side + 6", cue: "5 Halos/side + 5 Rotational Presses/side + 6 Plyo Push-Ups" },
-          { name: "Band / Bar Scapular Pulls, Dislocates & Skin-the-Cat Prep", pair: "Warm-Up 2 (STC)", sets: 2, defaultReps: "8 + 2–3 STC", cue: "8 Scapular Pulls + 8 Band/Dowel Dislocates + 2–3 Controlled Skin-the-Cats (15–20s German Hang; feet-assisted if needed)" },
-          { name: "Freestanding Straight Handstand", pair: "Optional (~5m)", sets: 1, defaultReps: "5 min", cue: "Optional ~5 min sub-maximal kick-ups / holds (or do at home on rest days)" }
-        ],
-        exercises: [
-          { name: "Feet-Elevated Inverted Row (Rings or Bar)", pair: "Pair B1", sets: 2, defaultReps: "4", defaultHold: "20", cue: "4 reps: 2–3s top pause -> 4s slow eccentric -> 3s protracted hang", holdCue: "Rep 5: 15s hold at 90° elbow -> 20s protracted hang" },
-          { name: "Hand-Elevated Deficit Push-Up (Weighted or Archer)", pair: "Pair B2", sets: 2, defaultReps: "8", defaultHold: "20", cue: "4 reps: 4s eccentric -> 4s pause at deepest chest/shoulder stretch", holdCue: "Rep 5: 20–25s active hover 1 inch above deepest stretch" },
-          { name: "Deficit Pike Push-Up (Elevated Feet)", pair: "Pair D1", sets: 2, defaultReps: "4", defaultHold: "20", cue: "4 reps: 4s eccentric lower -> 3s bottom pause (tripod head path)", holdCue: "Rep 5: 20s active overhead lockout / shoulder elevation" },
-          { name: "Incline Prone Trap-3 Y-Raise (Dumbbell or Cable)", pair: "Pair D2", sets: 2, defaultReps: "4", defaultHold: "20", cue: "4 reps: 3s lift into full Y -> 3s top pause -> 4s eccentric lower", holdCue: "Rep 5: 20s active end-range overhead Y-hold (thumbs skyward)" },
-          { name: "Barbell Finger Roll-Outs (Distal Fingertip Grip)", pair: "Pair G1", sets: 2, defaultReps: "4", defaultHold: "20", cue: "4 reps: 4s slow roll from closed fist to fingertips -> 3s hook pause", holdCue: "Rep 5: 20–30s isometric hold on distal fingertips" },
-          { name: "Standing Cable / Band Pallof Press + Overhead Raise", pair: "Pair G2 (Core)", sets: 2, defaultReps: "8/side", defaultHold: "", cue: "8 reps/side: 2s press + 2–3s overhead hold with locked cylinder", holdCue: "Zero torso twist; ribs stacked over pelvis" }
+          { name: "Weighted Pull-Up / Chin-Up", pair: "Pair A1 (Vert Pull)", sets: 3, defaultReps: "5", defaultHold: "20", cue: "4–5 reps: 4s eccentric -> 2–3s active hang pause. Alternating w/ OHP flushes forearms!", holdCue: "Save the 20–30s two-arm active hang for Set 3 so grip stays fresh on Sets 1–2" },
+          { name: "Barbell Overhead Press (OHP Strict)", pair: "Pair A2 (Vert Push)", sets: 3, defaultReps: "5", defaultHold: "15", cue: "Strict OHP (or tap ⇄ Alt for Deficit Pike Push-Up / Deep DB Shoulder Press): ribs stacked, zero swayback arch", holdCue: "Final Rep: 10–15s stacked overhead lockout hold (rest 90s after A2)" },
+          { name: "Feet-Elevated Inverted Row (Rings or Bar)", pair: "Pair B1 (Horiz Pull)", sets: 3, defaultReps: "6", defaultHold: "20", cue: "4–6 reps (or tap ⇄ Alt for DB / Pendlay Row): 2–3s top squeeze -> 4s slow eccentric -> 3s protracted hang", holdCue: "Final Rep: 15s hold @ 90° -> 20s protracted bottom hang" },
+          { name: "Weighted Deep Dip (Rings or Bars)", pair: "Pair B2 (Horiz Push)", sets: 3, defaultReps: "6", defaultHold: "20", cue: "4–6 reps (or tap ⇄ Alt for Deep DB Bench / Deficit Push-Up): 4s eccentric -> 3–4s deep stretch pause (shoulders depressed)", holdCue: "Final Rep: 20–25s active bottom stretch hover (zero front-shoulder/elbow pain)" },
+          { name: "Barbell / EZ-Bar Preacher Curl (or KB Supinated Curl)", pair: "Pair C1 (Biceps Tendon)", sets: 2, defaultReps: "6", defaultHold: "20", cue: "4–6 reps (or Incline DB Stretch Curl): 4s eccentric -> 3–4s pause at 95% elbow extension", holdCue: "Final Rep: 20–25s hold at 95% extension (zero hyperextension bounce)" },
+          { name: "Barbell / KB Pullover (or Overhead Triceps Extension)", pair: "Pair C2 (Lat / Triceps)", sets: 2, defaultReps: "6", defaultHold: "20", cue: "4–6 reps: 4s eccentric -> 4s pause at max overhead lat/triceps stretch (keep ribs pinned down!)", holdCue: "Final Rep: 20–25s active overhead stretch hold without lumbar arch" },
+          { name: "Incline Prone Trap-3 Y-Raise (Dumbbell or Cable)", pair: "Pair D1 (Trap-3 / Cuff)", sets: 2, defaultReps: "5", defaultHold: "20", cue: "Light weight: 3s lift into full Y -> 3s top pause -> 4s lower (or rotate w/ Cuff ER/IR on alternate weeks)", holdCue: "Final Rep: 20s active end-range overhead Y-hold (thumbs skyward)" },
+          { name: "Front Plank / RKC Plank or Hollow-Body Hold", pair: "Pair D2 (Core)", sets: 2, defaultReps: "35s hold", defaultHold: "35", cue: "Max-tension RKC brace (tailbone tucked, ribs stacked) — or tap ⇄ Alt for Pallof Press + OH Raise / Sit-Up", holdCue: "Hold: 30–45s strict RKC plank or hollow-body hold" },
+          { name: "Knee-Supported Seated KB / Plate External Rotation", pair: "Pair E1 (Opt Cuff)", sets: 2, defaultReps: "5/side", defaultHold: "20", cue: "Optional closer (skip if tight on time; tap ⇄ Alt for Side-Lying IR): 4s eccentric -> 4s bottom pause", holdCue: "Final Rep: 20–25s hover 1 inch above bottom stretch" },
+          { name: "Barbell Finger Roll-Outs (Distal Fingertip Grip)", pair: "Pair E2 (Opt Grip)", sets: 2, defaultReps: "5", defaultHold: "20", cue: "Optional closer (separated from Pull-Ups/Rows; tap ⇄ Alt for Captains of Crush Gripper or Pallof Press): 4s slow roll to fingertips -> 3s hook pause", holdCue: "Final Rep: 20–30s isometric fingertip hold" }
         ]
       },
       "long_run": {
@@ -8850,13 +8833,7 @@ function getTodayIso() {
 const SEEDED_HISTORY = [];
 
 function getNextUpper1aVariant(historyArr) {
-  const list = Array.isArray(historyArr) ? historyArr : (appState && appState.history) || [];
-  for (let i = list.length - 1; i >= 0; i--) {
-    const sid = list[i] && list[i].sessionId;
-    if (sid === "upper_1a_a") return "upper_1a_b";
-    if (sid === "upper_1a_b") return "upper_1a_a";
-  }
-  return "upper_1a_a";
+  return "upper_1a";
 }
 
 const DEFAULT_STATE = {
@@ -8909,6 +8886,9 @@ function loadState() {
     if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
     const parsed = JSON.parse(raw);
 
+    if (parsed.sessionId === "upper_1a_a" || parsed.sessionId === "upper_1a_b") {
+      parsed.sessionId = "upper_1a";
+    }
     parsed.defaultRpe = normalizeRpeForSheet(parsed.defaultRpe);
     parsed.defaultFeel = normalizeFeelForSheet(parsed.defaultFeel);
     if (typeof parsed.focusMode === "undefined") parsed.focusMode = true;
@@ -9214,32 +9194,23 @@ async function triggerPwaInstall() {
 }
 
 // ============================================================================
-// 3. SMART NEXT-WORKOUT RECOMMENDATION ENGINE (ALTERNATING UPPER A / UPPER B)
+// 3. SMART NEXT-WORKOUT RECOMMENDATION ENGINE
 // ============================================================================
 function getEffectiveRotationOrder(phaseKey) {
   const phaseObj = WORKOUT_TEMPLATES[phaseKey] || WORKOUT_TEMPLATES["1a"];
   if (phaseKey !== "1a") return phaseObj.rotationOrder.slice();
-  const nextUpper = getNextUpper1aVariant(appState.history);
-  const activeUpper = (appState.sessionId === "upper_1a_a" || appState.sessionId === "upper_1a_b")
-    ? appState.sessionId
-    : nextUpper;
-  return ["lower_1a", activeUpper, "long_run", "skill_sweep", "mobility"];
+  return ["lower_1a", "upper_1a", "long_run", "skill_sweep", "mobility"];
 }
 
 function toggleUpper1aVariant() {
   if (appState.phase !== "1a") return;
-  const target = appState.sessionId === "upper_1a_a" ? "upper_1a_b" : "upper_1a_a";
-  selectSession(target);
-  showToast(target === "upper_1a_a"
-    ? "Switched to Upper A (~38m: Pull/Dip, Curl/Pullover, Cuff & Plank)"
-    : "Switched to Upper B (~35m: Row/Push-Up, Pike/Trap-3 & Forearm/Pallof)");
+  selectSession("upper_1a");
 }
 
 function computeRecommendation() {
   const phaseObj = WORKOUT_TEMPLATES[appState.phase] || WORKOUT_TEMPLATES["1a"];
-  const nextUpper = getNextUpper1aVariant(appState.history);
   const baseRot = appState.phase === "1a"
-    ? ["lower_1a", nextUpper, "long_run", "skill_sweep", "mobility"]
+    ? ["lower_1a", "upper_1a", "long_run", "skill_sweep", "mobility"]
     : phaseObj.rotationOrder.filter(sid => sid !== "quick_fullbody" && sid !== "quick_mobility" && sid !== "custom_workout" && sid !== "upper_lowerflex_combo");
   const sessions = phaseObj.sessions;
 
@@ -9258,7 +9229,7 @@ function computeRecommendation() {
 
   if (lastRotWorkout) {
     let idx = baseRot.indexOf(lastRotWorkout.sessionId);
-    // Both Upper A and Upper B occupy Slot 2 (index 1) in Phase 1a rotation!
+    // Recognize legacy Upper A/B history entries as Slot 2 (index 1) in Phase 1a rotation
     if (idx === -1 && appState.phase === "1a" &&
         (lastRotWorkout.sessionId === "upper_1a_a" || lastRotWorkout.sessionId === "upper_1a_b" || lastRotWorkout.sessionId === "upper_1a")) {
       idx = 1;
@@ -9266,20 +9237,16 @@ function computeRecommendation() {
     if (idx !== -1) {
       nextSessionId = baseRot[(idx + 1) % baseRot.length];
       const lastLabel = sessions[lastRotWorkout.sessionId]?.name || lastRotWorkout.title;
-      reason = `Last rotation workout was "${lastLabel}" (${lastRotWorkout.date}). Next in rotation is ${sessions[nextSessionId]?.name}. (Upper alternates A ↔ B across cycles — next Upper is ${nextUpper === "upper_1a_b" ? "Upper B" : "Upper A"}).`;
+      reason = `Last rotation workout was "${lastLabel}" (${lastRotWorkout.date}). Next in rotation is ${sessions[nextSessionId]?.name}.`;
     }
   }
 
   const candidateSession = sessions[nextSessionId];
   if (recentHighLegActivity && candidateSession && candidateSession.legHeavy) {
-    const nonLegId = baseRot.find(id => sessions[id] && !sessions[id].legHeavy) || nextUpper;
+    const nonLegId = baseRot.find(id => sessions[id] && !sessions[id].legHeavy) || "upper_1a";
     altSessionId = nextSessionId;
     nextSessionId = nonLegId;
     reason = `⚠️ Leg-Fatigue Adjustment: You logged "${recentHighLegActivity.title}" (${recentHighLegActivity.legImpact.toUpperCase()} leg impact) on ${recentHighLegActivity.date}. Since "${candidateSession.name}" is leg-heavy, do "${sessions[nonLegId].name}" next and push "${candidateSession.name}" back 24–48h.`;
-  }
-
-  if (appState.phase === "1a" && (nextSessionId === "upper_1a_a" || nextSessionId === "upper_1a_b")) {
-    altSessionId = nextSessionId === "upper_1a_a" ? "upper_1a_b" : "upper_1a_a";
   }
 
   return { recommendedId: nextSessionId, altId: altSessionId, reason, phaseObj };
@@ -9340,12 +9307,7 @@ function renderRecommendationAndRotation() {
 
   const swapBtn = document.getElementById("upperVariantSwapBtn");
   if (swapBtn) {
-    if (appState.phase === "1a" && (appState.sessionId === "upper_1a_a" || appState.sessionId === "upper_1a_b")) {
-      swapBtn.style.display = "inline-flex";
-      swapBtn.textContent = appState.sessionId === "upper_1a_a" ? "⇄ Switch to Upper B (~35m)" : "⇄ Switch to Upper A (~38m)";
-    } else {
-      swapBtn.style.display = "none";
-    }
+    swapBtn.style.display = "none";
   }
 
   const strip = document.getElementById("rotationStrip");
