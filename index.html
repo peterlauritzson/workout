@@ -805,6 +805,7 @@
     <button class="btn btn-success btn-sm" onclick="selectSession('upper_lowerflex_combo')" title="Upper Strength (Horizontal Pull First) + Lower Flexibility & Forgotten Gaps Combo">💪+🧘 Upper/Flex</button>
     <button class="btn btn-amber btn-sm" onclick="selectSession('quick_fullbody')" title="30-40 Min All-Superset Full-Body (Strength-Mobility)">⚡ Quick 35m</button>
     <button class="btn btn-outline btn-sm" style="border-color:rgba(168,85,247,0.65); color:#d8b4fe;" onclick="selectSession('quick_mobility')" title="35-40 Min Full-Body Mobility-Strength (Big End-Range & PNF)">🧘⚡ Quick Mob</button>
+    <button class="btn btn-outline btn-sm" style="border-color:rgba(56,189,248,0.65); color:#7dd3fc;" onclick="selectSession('floor_hang')" title="5–15 Min Zero-Setup Floor Hang Mobility (Pick Any 2–3)">🛋️ Floor</button>
     <button class="btn btn-outline btn-sm" style="border-color:rgba(45,212,191,0.55); color:#5eead4;" onclick="openCustomWorkoutSession()" title="Quick Custom Free-Text Workout Builder + Gap Analysis">✏️ Custom</button>
     <button class="btn btn-outline btn-sm" onclick="scrollToBodyMap()" title="Neglected Muscles & Mobility Map">🧬 Body Map</button>
     <button class="btn btn-strava btn-sm" onclick="openActivityModal()" title="Pull Runs, Rows & Bike Rides from Strava">🟧 Pull Strava</button>
@@ -2411,6 +2412,64 @@ const QUICK_MOBILITY_SESSION = {
   ]
 };
 
+// ============================================================================
+// 1B-3. FLOOR HANG MOBILITY (5–15 MIN • ZERO WALL / ZERO SETUP • PICK ANY 2–3)
+// ============================================================================
+const FLOOR_HANG_SESSION = {
+  id: "floor_hang",
+  name: "🛋️ Floor Hang Mobility (5–15m • Zero Setup — Pick Any 2–3)",
+  category: "Dedicated Mobility",
+  legHeavy: false,
+  warmups: [],
+  exercises: [
+    {
+      name: "Lizard Lunge (Floor Hang)",
+      pair: "Pick Any 2–3 (Front Split / Squat)",
+      sets: 1,
+      defaultReps: "1–2m/side",
+      defaultHold: "90",
+      cue: "Like a front split, but front knee bent (foot flat outside your hands) and back leg long behind you — gently let/push the front knee out to the side and let your hips sink heavy toward the floor. (Tap ⇄ Alt for Pigeon Pose!)",
+      holdCue: "1–2 min/side (zero warm-up — just breathe slow and let the hips drop)"
+    },
+    {
+      name: "Seated Straddle (Easy Middle Split)",
+      pair: "Pick Any 2–3 (Middle Split / Pancake)",
+      sets: 1,
+      defaultReps: "2–3 min",
+      defaultHold: "120",
+      cue: "Sit on the floor with legs spread wide — rest hands behind you if stiff, or gently lean forward onto hands/elbows as your inner thighs soften.",
+      holdCue: "2–3 min easy floor hang (breathe, relax, or gently tip forward)"
+    },
+    {
+      name: "Straight-Leg Floor Sit (Staff / Easy Pike)",
+      pair: "Pick Any 2–3 (Hamstrings / Posture)",
+      sets: 1,
+      defaultReps: "2–3 min",
+      defaultHold: "120",
+      cue: "Sit on the floor with both legs straight out in front — sit tall on your sit-bones (a slight knee bend is fine if your low back rounds) and optionally lean gently forward.",
+      holdCue: "2–3 min calm hang (keeps hamstrings & upright pelvis familiar)"
+    },
+    {
+      name: "90/90 Floor Sit (Shin-Box)",
+      pair: "Pick Any 2–3 (Hip IR / Squat)",
+      sets: 1,
+      defaultReps: "1–2m/side",
+      defaultHold: "90",
+      cue: "Sit on the floor with one shin bent 90° in front of you and the other bent 90° out to the side/back — prop a hand on the floor if needed, hang out, and lazily flip left/right.",
+      holdCue: "1–2 min/side (quietly unlocks hip internal rotation for deep squats)"
+    },
+    {
+      name: "Butterfly / Half-Butterfly Sit",
+      pair: "Pick Any 2–3 (Groin / Hip Rotation)",
+      sets: 1,
+      defaultReps: "2–3 min",
+      defaultHold: "120",
+      cue: "Sit with soles of feet together letting knees drop heavy — or tuck one foot in and keep the other leg straight out (Half-Butterfly) with an easy forward lean. (Tap ⇄ Alt for 90° Frog!)",
+      holdCue: "2–3 min chill floor hang (zero setup, opens groin & deep hip rotation)"
+    }
+  ]
+};
+
 const CUSTOM_WORKOUT_SESSION = {
   id: "custom_workout",
   name: "✏️ Custom / Free-Text Workout (Build On the Fly + Gap Analysis)",
@@ -2589,6 +2648,7 @@ Object.keys(WORKOUT_TEMPLATES).forEach(pk => {
     WORKOUT_TEMPLATES[pk].rotationOrder.push("quick_fullbody");
   }
   WORKOUT_TEMPLATES[pk].sessions["quick_mobility"] = JSON.parse(JSON.stringify(QUICK_MOBILITY_SESSION));
+  WORKOUT_TEMPLATES[pk].sessions["floor_hang"] = JSON.parse(JSON.stringify(FLOOR_HANG_SESSION));
   WORKOUT_TEMPLATES[pk].sessions["upper_lowerflex_combo"] = JSON.parse(JSON.stringify(UPPER_LOWERFLEX_COMBO_SESSION));
   WORKOUT_TEMPLATES[pk].sessions["custom_workout"] = JSON.parse(JSON.stringify(CUSTOM_WORKOUT_SESSION));
 });
@@ -2822,7 +2882,13 @@ const EXERCISE_DEMO_LINKS = {
   "Saddle Pose (Reclining Hero / Supta Virasana)": { url: "https://www.youtube.com/results?search_query=saddle+pose+supta+virasana+half+saddle+pnf+quad+stretch", label: "🎥 Demo" },
   "Loaded Bent-Knee Ankle / Calf Dorsiflexion PNF (Knee-Over-Toe)": { url: "https://www.youtube.com/results?search_query=loaded+ankle+dorsiflexion+stretch+soleus+pnf+squat+university", label: "🎥 Demo" },
   "Deep Hip-Crease Lizard Lunge PNF (+ Optional Banded Hip-Capsule Glide)": { url: "https://www.youtube.com/results?search_query=banded+hip+capsule+mobilization+lizard+lunge+deep+squat+flexion", label: "🎥 Demo" },
-  "Bench Butcher's Block Thoracic & Lat PNF (Elbows on Bench w/ Stick)": { url: "https://www.youtube.com/results?search_query=butchers+block+stretch+thoracic+lat+mobility+pnf", label: "🎥 Demo" }
+  "Bench Butcher's Block Thoracic & Lat PNF (Elbows on Bench w/ Stick)": { url: "https://www.youtube.com/results?search_query=butchers+block+stretch+thoracic+lat+mobility+pnf", label: "🎥 Demo" },
+  "Lizard Lunge (Floor Hang)": { url: "https://www.youtube.com/results?search_query=lizard+lunge+pose+hip+mobility+stretch", label: "🎥 Demo" },
+  "Pigeon Pose (Floor Hang)": { url: "https://www.youtube.com/results?search_query=pigeon+pose+hip+mobility+stretch+beginners", label: "🎥 Demo" },
+  "Seated Straddle (Easy Middle Split)": { url: "https://www.daniwinksflexibility.com/flexopedia/straddle-pancake", label: "📖 Dani Winks" },
+  "Straight-Leg Floor Sit (Staff / Easy Pike)": { url: "https://www.youtube.com/results?search_query=staff+pose+dandasana+seated+forward+fold+pike+hamstring", label: "🎥 Demo" },
+  "90/90 Floor Sit (Shin-Box)": { url: "https://www.youtube.com/results?search_query=90+90+hip+mobility+sit+shin+box+switches", label: "🎥 Demo" },
+  "Butterfly / Half-Butterfly Sit": { url: "https://www.youtube.com/results?search_query=seated+butterfly+half+butterfly+stretch+hip+groin+mobility", label: "🎥 Demo" }
 };
 
 function getDemoLinkForExercise(exName, activeAltUrl, displayTitle) {
@@ -4018,6 +4084,72 @@ const EXERCISE_FORM_GUIDES = {
       "Sync breathing to every rep and stay comfortably at RPE <= 7 across all 5x10."
     ],
     check: "Builds relaxed mechanical rhythm for the later 100-burpee block."
+  },
+  // --- ZERO-SETUP FLOOR HANG MOBILITY ---
+  "Lizard Lunge (Floor Hang)": {
+    feel: "Deep, heavy opening in the back-leg front hip (hip flexor/psoas) + front-leg deep hip crease / outer hip — NOT sharp pinching in the front of the hip or low back.",
+    cheats: [
+      "Holding tension and propping hips up high instead of letting gravity sink them down.",
+      "Forcing elbows to the floor by rounding your upper back hard instead of letting the hips drop."
+    ],
+    fixes: [
+      "Put your front foot wide outside your hands, back knee resting comfortably on the floor, and let the front knee gently drift/press slightly outward (even rolling gently onto the outer edge of the foot).",
+      "Stay up on straight arms or knuckles first; take 4–5 slow nasal exhales and let your hips get heavy.",
+      "Prefer the shin laid across in front? Tap ⇄ Alt to switch to Pigeon Pose."
+    ],
+    check: "Zero-setup bridge to both front splits and deep squats — notice if left vs. right hip drops easier."
+  },
+  "Seated Straddle (Easy Middle Split)": {
+    feel: "Gentle, steady lengthening along the inner thighs/groin — NOT straining your lower back or forcing knees to lock painfully.",
+    cheats: [
+      "Slumping way back onto your tailbone with a C-curved spine.",
+      "Going so wide cold that your inner thighs guard and tense up."
+    ],
+    fixes: [
+      "Start slightly narrower than max width so your nervous system actually relaxes.",
+      "Put hands behind you to gently tip your pelvis forward onto your sit-bones; once it softens, walk hands in front.",
+      "Keep kneecaps/toes pointing roughly up (or slightly turned out) and just breathe."
+    ],
+    check: "Keeps middle split and pancake familiar between gym sessions — zero warm-up needed."
+  },
+  "Straight-Leg Floor Sit (Staff / Easy Pike)": {
+    feel: "Calm stretch along the back of the thighs (hamstrings) + tall, stacked posture on your sit-bones — NOT lower-back slump or nerve zing behind the knees.",
+    cheats: [
+      "Rounding the lower back backward so you're sitting on your tailbone instead of sit-bones.",
+      "Yanking yourself forward with your arms into a sharp behind-the-knee pull."
+    ],
+    fixes: [
+      "A tiny knee bend (or sitting on the edge of a folded rug/cushion) immediately lets your pelvis tilt upright.",
+      "Just sitting tall with hands resting on thighs or beside hips counts — only tip forward if your back stays comfortable.",
+      "Pointing toes slightly (or softening ankles) eases nerve tension if behind-the-knee feels zingy."
+    ],
+    check: "Great everyday check-in for hamstrings and sitting tall without swayback."
+  },
+  "90/90 Floor Sit (Shin-Box)": {
+    feel: "Deep, gentle stretch in the outer front hip AND subtle rotation deep in the back hip socket — NOT knee pain.",
+    cheats: [
+      "Forcing your torso bolt-upright when the rear hip is still stiff (makes the hip cramp or guard).",
+      "Letting either knee twist painfully instead of adjusting shin angles."
+    ],
+    fixes: [
+      "Prop one hand on the floor beside your front hip so you can completely relax your trunk weight.",
+      "Tuck the heels slightly closer to your body if either knee feels any twist — zero knee discomfort allowed.",
+      "Every minute or so, lazily windshield-wiper your knees to the other side (hands behind you is totally fine)."
+    ],
+    check: "Quietly unlocks hip internal rotation — the exact piece that stops deep squats from feeling guarded."
+  },
+  "Butterfly / Half-Butterfly Sit": {
+    feel: "Relaxed opening in the groin/inner thighs (and hamstring on the straight leg in Half-Butterfly) — NOT knee strain.",
+    cheats: [
+      "Pulling your heels painfully tight to your pelvis while knees jam up by your chest.",
+      "Forcing knees down with your hands while your groin clenches against it."
+    ],
+    fixes: [
+      "Slide your feet slightly farther away from your hips (diamond shape) if close-in feels cramped — way easier to relax cold.",
+      "Try Half-Butterfly (one foot tucked in, other leg straight out) for an effortless combo of groin + hamstring.",
+      "Let gravity do the work while you breathe slow."
+    ],
+    check: "Zero effort to drop into — keeps hip opening and groin mobility alive all week."
   }
 };
 
@@ -5614,6 +5746,54 @@ const EXERCISE_ALTERNATIVES = {
         demoUrl: "https://www.youtube.com/results?search_query=dead+hang+shoulder+lat+thoracic+mobility"
       }
     ]
+  },
+  "Lizard Lunge (Floor Hang)": {
+    close: [
+      {
+        title: "Pigeon Pose (Floor Hang)",
+        cue: "Like a front split, but front shin folded flat on the floor across your body and back leg stretched straight behind you — relax hips heavy toward the floor (zero wall, zero props).",
+        variant: "Pigeon Pose (Floor Hang)",
+        demoUrl: "https://www.youtube.com/results?search_query=pigeon+pose+hip+mobility+stretch+beginners"
+      },
+      {
+        title: "Easy Half-Kneeling Low Lunge (Back Knee Down)",
+        cue: "Front foot flat ahead of you, back knee on floor, gently squeeze rear glute and let hips drift forward — super simple front-of-hip opener without deep knee push-out.",
+        variant: "Half-Kneeling Low Lunge",
+        demoUrl: "https://www.youtube.com/results?search_query=half+kneeling+hip+flexor+stretch+posterior+pelvic+tilt"
+      }
+    ],
+    far: [
+      {
+        title: "90/90 Floor Sit (Shin-Box)",
+        cue: "Sit on the floor with both legs bent 90° — prop a hand on the floor and lazily flip left/right to open hip rotation without kneeling.",
+        variant: "90/90 Floor Sit",
+        demoUrl: "https://www.youtube.com/results?search_query=90+90+hip+mobility+sit+shin+box+switches"
+      }
+    ]
+  },
+  "Butterfly / Half-Butterfly Sit": {
+    close: [
+      {
+        title: "Half-Butterfly Sit (One Leg Straight, One Tucked)",
+        cue: "Tuck one foot against your inner thigh and extend the other leg straight out — effortless combo of groin opening + gentle hamstring fold.",
+        variant: "Half-Butterfly Sit",
+        demoUrl: "https://www.youtube.com/results?search_query=half+butterfly+stretch+janu+sirsasana+hamstring+groin"
+      },
+      {
+        title: "90° Frog Floor Hang (Elbows on Floor)",
+        cue: "Knees wide on a soft rug/mat with ankles behind knees, elbows resting on the floor — gently rock hips back toward heels and breathe.",
+        variant: "90° Frog Floor Hang",
+        demoUrl: "https://www.youtube.com/results?search_query=frog+stretch+hip+mobility+floor"
+      }
+    ],
+    far: [
+      {
+        title: "Seiza / Kneeling Heel Sit (Soft Rug)",
+        cue: "Sit back onto your heels on a soft rug (toes flat or tucked under) — chill passive check-in for deep knee flexion and ankles.",
+        variant: "Seiza Kneeling Sit",
+        demoUrl: "https://www.youtube.com/results?search_query=seiza+sitting+knee+ankle+mobility"
+      }
+    ]
   }
 };
 
@@ -6171,7 +6351,7 @@ function classifyExerciseImpact(exName) {
     ["hip_ext_split", "knee_flex"].forEach(d => domains.add(d));
     s = n.includes("stretch") ? 0.5 : 1.2; m = 1.5;
   }
-  if (n.includes("rdl") || n.includes("romanian") || n.includes("good morning") || n.includes("deadlift") || n.includes("pancake") || n.includes("straddle") || n.includes("pike leg") || n.includes("clean") || n.includes("hinge")) {
+  if (n.includes("rdl") || n.includes("romanian") || n.includes("good morning") || n.includes("deadlift") || n.includes("pancake") || n.includes("straddle") || n.includes("pike leg") || n.includes("easy pike") || n.includes("straight-leg floor") || n.includes("clean") || n.includes("hinge")) {
     ["hamstrings", "glutes", "adductors", "erectors"].forEach(z => zones.add(z));
     ["hinge_pancake"].forEach(d => domains.add(d));
     if (n.includes("b-stance") || n.includes("single-leg") || n.includes("airplane")) {
@@ -6182,12 +6362,15 @@ function classifyExerciseImpact(exName) {
       zones.add("glute_med");
       domains.add("hip_rot");
     }
-    s = n.includes("deadlift") ? 1.6 : 1.2; m = n.includes("deadlift") ? 0.6 : 1.5;
+    const isPassiveFloor = n.includes("floor sit") || n.includes("floor hang") || n.includes("easy middle split") || n.includes("easy pike");
+    s = n.includes("deadlift") ? 1.6 : (isPassiveFloor ? 0.3 : 1.2);
+    m = n.includes("deadlift") ? 0.6 : 1.5;
   }
   if (n.includes("copenhagen") || n.includes("cossack") || n.includes("butterfly") || n.includes("frog") || n.includes("adductor") || n.includes("adduction") || n.includes("horse-stance") || n.includes("horse stance") || n.includes("middle split") || n.includes("sumo")) {
     ["adductors", "glute_med", "obliques", "hamstrings"].forEach(z => zones.add(z));
     ["left_hip_lat", "hip_rot", "hinge_pancake"].forEach(d => domains.add(d));
-    s = n.includes("frog") ? 0.5 : 1.2; m = 1.5;
+    const isPassiveGroin = n.includes("frog") || n.includes("floor hang") || n.includes("easy middle split") || n.includes("half-butterfly");
+    s = isPassiveGroin ? 0.3 : 1.2; m = 1.5;
   }
   if (n.includes("abduction") || n.includes("abductor") || n.includes("monster walk") || n.includes("clamshell") || n.includes("step-up") || n.includes("step up") || n.includes("step-down") || n.includes("step down")) {
     ["glute_med", "glutes", "quads"].forEach(z => zones.add(z));
@@ -6202,7 +6385,8 @@ function classifyExerciseImpact(exName) {
   if (n.includes("90/90") || n.includes("pigeon") || n.includes("figure-4") || n.includes("internal rotation lift") || n.includes("hip internal rotation") || n.includes("hip-crease") || n.includes("hip crease") || n.includes("lizard") || n.includes("hip-capsule")) {
     ["glute_med", "glutes", "adductors", "hip_flexors"].forEach(z => zones.add(z));
     ["hip_rot", "left_hip_lat"].forEach(d => domains.add(d));
-    s = 0.8; m = 1.6;
+    const isPassiveHip = n.includes("floor sit") || n.includes("floor hang");
+    s = isPassiveHip ? 0.3 : 0.8; m = 1.6;
   }
   if (n.includes("back extension") || n.includes("hyperextension") || n.includes("sørensen") || n.includes("sorensen") || n.includes("reverse hyper") || n.includes("floaty") || n.includes("jefferson") || n.includes("roll-down") || n.includes("cat-cow") || n.includes("superman")) {
     ["erectors", "glutes", "hamstrings"].forEach(z => zones.add(z));
@@ -9211,11 +9395,11 @@ function computeRecommendation() {
   const phaseObj = WORKOUT_TEMPLATES[appState.phase] || WORKOUT_TEMPLATES["1a"];
   const baseRot = appState.phase === "1a"
     ? ["lower_1a", "upper_1a", "long_run", "skill_sweep", "mobility"]
-    : phaseObj.rotationOrder.filter(sid => sid !== "quick_fullbody" && sid !== "quick_mobility" && sid !== "custom_workout" && sid !== "upper_lowerflex_combo");
+    : phaseObj.rotationOrder.filter(sid => sid !== "quick_fullbody" && sid !== "quick_mobility" && sid !== "floor_hang" && sid !== "custom_workout" && sid !== "upper_lowerflex_combo");
   const sessions = phaseObj.sessions;
 
   const workoutEntries = appState.history.filter(h => h.type === "workout" && h.sessionId);
-  const adHocIds = new Set(["custom_workout", "quick_fullbody", "quick_mobility", "upper_lowerflex_combo", "outdoor_combo", "home_catchup"]);
+  const adHocIds = new Set(["custom_workout", "quick_fullbody", "quick_mobility", "floor_hang", "upper_lowerflex_combo", "outdoor_combo", "home_catchup"]);
   const lastRotWorkout = [...workoutEntries].reverse().find(h => !adHocIds.has(h.sessionId)) || (workoutEntries.length > 0 ? workoutEntries[workoutEntries.length - 1] : null);
 
   const recentHighLegActivity = appState.history.slice(-3).reverse().find(h =>
@@ -9296,6 +9480,14 @@ function renderRecommendationAndRotation() {
   qmobBtn.textContent = "🧘⚡ Quick 35–40m Mobility-Strength (PNF)";
   qmobBtn.onclick = () => selectSession("quick_mobility");
   btnContainer.appendChild(qmobBtn);
+
+  const floorBtn = document.createElement("button");
+  floorBtn.className = "btn btn-outline btn-sm";
+  floorBtn.style.borderColor = "rgba(56,189,248,0.65)";
+  floorBtn.style.color = "#7dd3fc";
+  floorBtn.textContent = "🛋️ Floor Hang (5–15m)";
+  floorBtn.onclick = () => selectSession("floor_hang");
+  btnContainer.appendChild(floorBtn);
 
   const customBtn = document.createElement("button");
   customBtn.className = "btn btn-outline btn-sm";
@@ -9526,6 +9718,7 @@ function renderLocationBanner() {
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button class="btn btn-success btn-xs" onclick="selectSession('upper_lowerflex_combo')">💪+🧘 Upper Strength + Lower Flex Combo</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(168,85,247,0.7); color:#d8b4fe;" onclick="selectSession('quick_mobility')">🧘⚡ Quick Mobility-Strength (35–40m)</button>
+        <button class="btn btn-outline btn-xs" style="border-color:rgba(56,189,248,0.65); color:#7dd3fc;" onclick="selectSession('floor_hang')">🛋️ Floor Hang (5–15m)</button>
         <button class="btn btn-primary btn-xs" onclick="selectSession('home_catchup')">🏠 Open 15-Min Home Catch-Up (Barbell RDL + GHR + Sørensen)</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(45,212,191,0.55); color:#5eead4;" onclick="openCustomWorkoutSession()">✏️ Custom Free-Text Workout</button>
       </div>
@@ -9541,6 +9734,7 @@ function renderLocationBanner() {
         <button class="btn btn-success btn-xs" onclick="selectSession('outdoor_combo')">🌳 Load Outdoor Full-Body Combo (Upper + BW Lower)</button>
         <button class="btn btn-primary btn-xs" onclick="selectSession('upper_lowerflex_combo')">💪+🧘 Upper Strength + Lower Flex Combo</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(168,85,247,0.7); color:#d8b4fe;" onclick="selectSession('quick_mobility')">🧘⚡ Quick Mobility-Strength (35–40m)</button>
+        <button class="btn btn-outline btn-xs" style="border-color:rgba(56,189,248,0.65); color:#7dd3fc;" onclick="selectSession('floor_hang')">🛋️ Floor Hang (5–15m)</button>
         <button class="btn btn-outline btn-xs" onclick="selectSession('home_catchup')">🏠 View 15-Min Home Catch-Up List</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(45,212,191,0.55); color:#5eead4;" onclick="openCustomWorkoutSession()">✏️ Custom Free-Text Workout</button>
       </div>
@@ -9556,6 +9750,7 @@ function renderLocationBanner() {
         <button class="btn btn-success btn-xs" onclick="selectSession('upper_lowerflex_combo')">💪+🧘 Upper Strength + Lower Flex Combo</button>
         <button class="btn btn-amber btn-xs" onclick="selectSession('quick_fullbody')">⚡ Open 30–40m Quick & Dirty Full-Body (All Supersets)</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(168,85,247,0.7); color:#d8b4fe;" onclick="selectSession('quick_mobility')">🧘⚡ Quick Mobility-Strength (35–40m • PNF)</button>
+        <button class="btn btn-outline btn-xs" style="border-color:rgba(56,189,248,0.65); color:#7dd3fc;" onclick="selectSession('floor_hang')">🛋️ Floor Hang (5–15m)</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(45,212,191,0.55); color:#5eead4;" onclick="openCustomWorkoutSession()">✏️ Custom Free-Text Workout (+ Gap Analysis)</button>
       </div>
     `;
