@@ -802,6 +802,7 @@
   </div>
   <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
     <button class="btn btn-success btn-sm" id="installPwaBtn" style="display:none;" onclick="triggerPwaInstall()">📲 Install</button>
+    <button class="btn btn-outline btn-sm" style="border-color:rgba(251,191,36,0.75); color:#fde68a;" onclick="selectSession('basic_strength')" title="Basic Compound Strength: Squat, Bench, Pull-Up + Hinge, Row & Core (~40m)">🏋️ Basic</button>
     <button class="btn btn-success btn-sm" onclick="selectSession('upper_lowerflex_combo')" title="Upper Strength (Horizontal Pull First) + Lower Flexibility & Forgotten Gaps Combo">💪+🧘 Upper/Flex</button>
     <button class="btn btn-amber btn-sm" onclick="selectSession('quick_fullbody')" title="30-40 Min All-Superset Full-Body (Strength-Mobility)">⚡ Quick 35m</button>
     <button class="btn btn-outline btn-sm" style="border-color:rgba(168,85,247,0.65); color:#d8b4fe;" onclick="selectSession('quick_mobility')" title="35-40 Min Full-Body Mobility-Strength (Big End-Range & PNF)">🧘⚡ Quick Mob</button>
@@ -1018,7 +1019,8 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
       <span style="font-weight:700; font-size:14px;">📋 Recent Workouts &amp; Watch Activities</span>
       <div style="display:flex; gap:5px; flex-wrap:wrap;">
-        <button class="btn btn-strava btn-xs" onclick="pullActivitiesFromStrava({ interactive: true })" title="Pull recent runs, rows & bike rides from Strava">⬇️ Pull Strava Runs/Rides</button>
+        <button class="btn btn-strava btn-xs" onclick="pullActivitiesFromStrava({ interactive: true })" title="Pull recent activities from Strava">⬇️ Pull Strava</button>
+        <button class="btn btn-amber btn-xs" onclick="pullActivitiesFromStrava({ interactive: true, blanket: true })" title="Blanket-pull up to 200 Strava activities across ALL sport types & force-reconcile with Google Sheet">🌐 Blanket Pull Strava</button>
         <button class="btn btn-outline btn-xs" onclick="openStravaModal()" style="border-color:rgba(252,76,2,0.5); color:#fdba74;">🏋️ Sync Strength to Strava</button>
         <button class="btn btn-primary btn-xs" onclick="forceResyncAllLocalWorkouts()" title="Push any local phone workouts not yet in Google Sheet">🔄 Push Local to Sheet</button>
         <button class="btn btn-outline btn-xs" onclick="pullStateFromSheet()">⬇️ Pull Sheet</button>
@@ -1127,7 +1129,10 @@
     </div>
     <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
       <button class="btn btn-strava" style="flex:1;" id="pullStravaModalBtn" onclick="pullActivitiesFromStrava({ interactive: true })">
-        ⬇️ Pull Latest Runs / Rides / Rows from Strava
+        ⬇️ Pull Latest from Strava
+      </button>
+      <button class="btn btn-amber" style="flex:1;" id="blanketPullStravaModalBtn" onclick="pullActivitiesFromStrava({ interactive: true, blanket: true })" title="Pull up to 200 Strava activities across ALL sport types & sync any missing ones to Google Sheet">
+        🌐 Blanket Pull All Strava
       </button>
       <button class="btn btn-outline btn-sm" onclick="closeActivityModal(); openSettingsModal();">⚙️ Strava Setup</button>
     </div>
@@ -2642,7 +2647,83 @@ const UPPER_LOWERFLEX_COMBO_SESSION = {
   ]
 };
 
+// ============================================================================
+// 1D. BASIC COMPOUND STRENGTH ("BASIC BITCH" — SQUAT, BENCH, PULL-UP + HINGE & ROW)
+// ============================================================================
+const BASIC_STRENGTH_SESSION = {
+  id: "basic_strength",
+  name: "🏋️ Basic Strength (\"Basic Bitch\" — Squat, Bench, Pull-Up + Hinge & Row, ~40m)",
+  category: "Max Strength (Barbell & Weighted)",
+  legHeavy: true,
+  warmups: [
+    {
+      name: "Deep Squat Pry + 90/90 Hip Switches + Skin-the-Cat / Dislocates",
+      pair: "3m Compound Primer",
+      sets: 1,
+      defaultReps: "30s + 6/side + 2 STC",
+      cue: "Quick 3-min joint opener: 30s Deep Squat Pry -> 6/side 90/90 Hip Switches -> 8 Dislocates -> 2 slow Skin-the-Cats"
+    }
+  ],
+  exercises: [
+    {
+      name: "Barbell Back Squat (Low-Bar or High-Bar)",
+      pair: "1 — Squat",
+      sets: 3,
+      defaultReps: "5",
+      defaultHold: "",
+      cue: "3×5 @ RPE 6–7.5 (3s controlled descent, crisp drive; or tap ⇄ Alt for ATG Squat / Front Squat)",
+      holdCue: "Left foot 2–3cm closer to midline, pin left inner heel + big toe, femur pointing down"
+    },
+    {
+      name: "Barbell Flat Bench Press (Paused)",
+      pair: "Superset A1 (Bench)",
+      sets: 3,
+      defaultReps: "5",
+      defaultHold: "",
+      cue: "3×5 @ RPE 6–7.5 (2s lower, 1s clean chest pause; or tap ⇄ Alt for Deep Dumbbell Bench / Weighted Deep Dip)",
+      holdCue: "Shoulders packed down & back; pair cleanly with Pull-Ups in A2"
+    },
+    {
+      name: "Weighted Pull-Up / Chin-Up",
+      pair: "Superset A2 (Pull-Up)",
+      sets: 3,
+      defaultReps: "5",
+      defaultHold: "15",
+      cue: "3×3–6 @ RPE 6–7.5 (full dead-hang reset, active scap pull, 3s lower). Rest 90s after A2.",
+      holdCue: "Optional 15–20s active two-arm hang on final set"
+    },
+    {
+      name: "Wide-Stance Deficit RDL or Seated Pancake Good Morning",
+      pair: "Superset B1 (Hinge)",
+      sets: 3,
+      defaultReps: "6",
+      defaultHold: "",
+      cue: "3×5–8 @ RPE 6–7.5 Barbell RDL / Deficit RDL (or tap ⇄ Alt for Barbell Conventional Deadlift / GHR)",
+      holdCue: "Hips back over heels, active back extensors, stop vertical at lockout (zero swayback lean)"
+    },
+    {
+      name: "Barbell Pendlay Row (Strict Dead-Stop from Floor)",
+      pair: "Superset B2 (Row / OHP)",
+      sets: 3,
+      defaultReps: "6",
+      defaultHold: "",
+      cue: "3×5–8 @ RPE 6–7.5 Pendlay / DB Row (or tap ⇄ Alt for Barbell Overhead Press / Inverted Row). Rest 90s after B2.",
+      holdCue: "Upper-back posture balance to Bench; keep ribs stacked"
+    },
+    {
+      name: "Back Extension + Isometric Sørensen Hold (Roman Chair / Prone Arch)",
+      pair: "Closer (Trunk / Core)",
+      sets: 2,
+      defaultReps: "4 + 40s hold",
+      defaultHold: "40",
+      cue: "2-set trunk closer (or tap ⇄ Alt for Strict Side Plank / RKC Plank / Sit-Up)",
+      holdCue: "35–45s clean horizontal hold (un-gripped 360° breathing, ribs & pelvis stacked)"
+    }
+  ]
+};
+
 Object.keys(WORKOUT_TEMPLATES).forEach(pk => {
+  WORKOUT_TEMPLATES[pk].sessions["basic_strength"] = JSON.parse(JSON.stringify(BASIC_STRENGTH_SESSION));
   WORKOUT_TEMPLATES[pk].sessions["quick_fullbody"] = JSON.parse(JSON.stringify(QUICK_FULLBODY_SESSION));
   if (!WORKOUT_TEMPLATES[pk].rotationOrder.includes("quick_fullbody")) {
     WORKOUT_TEMPLATES[pk].rotationOrder.push("quick_fullbody");
@@ -6975,7 +7056,12 @@ async function flushUnsyncedRowsToSheet(isQuiet) {
     if (res && res.ok) {
       const count = queue.length;
       const writtenCount = typeof res.written === "number" ? res.written : count;
-      appState.unsyncedRows = [];
+      if (!appState.sheetStravaIds) appState.sheetStravaIds = {};
+      normalizedBatch.forEach(nr => {
+        const m = String(nr[10] || "").match(/\[Strava #(\d+)\]/i);
+        if (m && m[1]) appState.sheetStravaIds[m[1]] = true;
+      });
+      appState.unsyncedRows = (appState.unsyncedRows || []).slice(count);
       appState.lastSyncedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       saveDraftState();
       updateSyncStatusBadge();
@@ -6985,6 +7071,9 @@ async function flushUnsyncedRowsToSheet(isQuiet) {
           : `✅ Verified all ${count} set(s) in Google Sheet!`);
       } else if (writtenCount > 0) {
         showToast(`✅ Auto-synced ${writtenCount} set(s) to Google Sheet!`);
+      }
+      if (appState.unsyncedRows.length > 0) {
+        setTimeout(() => flushUnsyncedRowsToSheet(true), 250);
       }
       return true;
     } else {
@@ -7004,7 +7093,7 @@ const WATCH_CARDIO_SPORTS = new Set([
   "Ride", "VirtualRide", "MountainBikeRide", "GravelRide", "EBikeRide", "EMountainBikeRide", "Handcycle", "Velomobile",
   "Rowing", "VirtualRow", "Kayaking", "Canoeing", "StandUpPaddling",
   "Hike", "Walk", "Swim",
-  "NordicSki", "BackcountrySki", "AlpineSki", "RollerSki", "Snowshoe", "IceSkate", "InlineSkate", "Elliptical", "StairStepper"
+  "NordicSki", "BackcountrySki", "AlpineSki", "RollerSki", "Snowshoe", "Snowboard", "RockClimbing", "IceSkate", "InlineSkate", "Elliptical", "StairStepper"
 ]);
 
 const WATCH_CARDIO_EXERCISE_NAMES = new Set([
@@ -7035,16 +7124,27 @@ function isRowSport(sport) {
 function isRideSport(sport) {
   return String(sport || "").includes("Ride") || sport === "Handcycle" || sport === "Velomobile";
 }
+function isHikeLikeActivity(act) {
+  if (!act) return false;
+  const sport = act.sport_type || act.type || "";
+  if (sport === "Hike" || sport === "Snowshoe" || sport === "BackcountrySki") return true;
+  const movMin = Number(act.moving_time || act.elapsed_time || 0) / 60;
+  const distKm = Number(act.distance || 0) / 1000;
+  const elevM = Number(act.total_elevation_gain || 0);
+  if (sport === "Walk" && (movMin >= 45 || elevM >= 120 || distKm >= 4)) return true;
+  if (sport === "Workout" && distKm >= 2 && movMin >= 45) return true;
+  return false;
+}
 
 function getSportIconAndLabel(sport) {
   if (sport === "TrailRun") return { icon: "🏔️", label: "Trail Run" };
   if (isRunSport(sport)) return { icon: "🏃", label: sport === "VirtualRun" ? "Treadmill / Virtual Run" : "Run" };
   if (isRowSport(sport)) return { icon: "🚣", label: "Rowing" };
   if (isRideSport(sport)) return { icon: "🚴", label: sport === "VirtualRide" ? "Indoor Ride" : "Bike Ride" };
-  if (sport === "Hike") return { icon: "🥾", label: "Mountain Hike" };
-  if (sport === "Walk") return { icon: "🚶", label: "Walk" };
+  if (sport === "Hike" || sport === "Snowshoe") return { icon: "🥾", label: sport === "Snowshoe" ? "Snowshoe Hike" : "Mountain Hike" };
+  if (sport === "Walk") return { icon: "🚶", label: "Walk / Hike" };
   if (sport === "Swim") return { icon: "🏊", label: "Swim" };
-  if (String(sport || "").includes("Ski")) return { icon: "⛷️", label: sport };
+  if (String(sport || "").includes("Ski") || sport === "Snowboard") return { icon: "⛷️", label: sport };
   return { icon: "⌚", label: sport || "Activity" };
 }
 
@@ -7937,35 +8037,51 @@ async function exchangeStravaCodeIfNeeded() {
 }
 
 async function getValidStravaAccessToken(forceRefresh) {
-  if (!appState.stravaClientId || !appState.stravaClientSecret || !appState.stravaRefreshToken) {
+  if (!appState.stravaClientId || !appState.stravaClientSecret) {
     return null;
   }
+  const candidates = [];
+  if (appState.stravaRefreshToken) candidates.push(appState.stravaRefreshToken);
+  if (appState.cloudStravaRefreshToken && !candidates.includes(appState.cloudStravaRefreshToken)) {
+    candidates.push(appState.cloudStravaRefreshToken);
+  }
+  if (candidates.length === 0) return null;
+
   const nowSec = Math.floor(Date.now() / 1000);
   if (!forceRefresh && appState.stravaAccessToken && Number(appState.stravaTokenExpiresAt || 0) > nowSec + 120) {
     return appState.stravaAccessToken;
   }
-  try {
-    const tokenResp = await fetch("https://www.strava.com/oauth/token", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        client_id: appState.stravaClientId,
-        client_secret: appState.stravaClientSecret,
-        refresh_token: appState.stravaRefreshToken,
-        grant_type: "refresh_token"
-      })
-    });
-    const tokenData = await tokenResp.json();
-    if (tokenData && tokenData.access_token) {
-      appState.stravaAccessToken = tokenData.access_token;
-      appState.stravaTokenExpiresAt = Number(tokenData.expires_at || (nowSec + 3600));
-      if (tokenData.refresh_token) appState.stravaRefreshToken = tokenData.refresh_token;
-      saveDraftState();
-      updateStravaConnectionBadge();
-      return tokenData.access_token;
+  for (const candidateRt of candidates) {
+    try {
+      const tokenResp = await fetch("https://www.strava.com/oauth/token", {
+        method: "POST",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          client_id: appState.stravaClientId,
+          client_secret: appState.stravaClientSecret,
+          refresh_token: candidateRt,
+          grant_type: "refresh_token"
+        })
+      });
+      const tokenData = await tokenResp.json();
+      if (tokenData && tokenData.access_token) {
+        const nextRt = tokenData.refresh_token || candidateRt;
+        const rotated = nextRt !== appState.stravaRefreshToken;
+        appState.stravaAccessToken = tokenData.access_token;
+        appState.stravaTokenExpiresAt = Number(tokenData.expires_at || (nowSec + 3600));
+        appState.stravaRefreshToken = nextRt;
+        appState.cloudStravaRefreshToken = nextRt;
+        saveDraftState();
+        if (rotated) {
+          pushCloudSettingsToBackend();
+        }
+        updateStravaConnectionBadge();
+        return tokenData.access_token;
+      }
+    } catch (e) {
+      console.warn("Strava token refresh failed:", e);
     }
-  } catch (e) {
-    console.warn("Strava token refresh failed:", e);
   }
   return null;
 }
@@ -8187,6 +8303,23 @@ async function triggerManualStravaUpload() {
 // ============================================================================
 const STRAVA_NOTE_MARKER_START = "── 📊 Workout & Intervals ──";
 
+function isOwnAppUploadedStravaActivity(act) {
+  if (!act || !act.id) return false;
+  const idStr = String(act.id);
+  const syncedMap = appState.stravaSyncedWorkouts || {};
+  for (const k of Object.keys(syncedMap)) {
+    const entry = syncedMap[k];
+    if (entry && String(entry.activityId || "") === idStr) return true;
+  }
+  const sport = act.sport_type || act.type || "";
+  const title = String(act.name || "").trim();
+  const desc = String(act.description || "");
+  if (!WATCH_CARDIO_SPORTS.has(sport) && (title.startsWith("🏔️") || /Phase\s+[1-4]/i.test(desc))) {
+    return true;
+  }
+  return false;
+}
+
 function estimateWatchLegImpact(act, customPreset) {
   const sport = act.sport_type || act.type || "Run";
   const movMin = Number(act.moving_time || act.elapsed_time || 0) / 60;
@@ -8205,7 +8338,7 @@ function estimateWatchLegImpact(act, customPreset) {
     if (movMin >= 30 || distKm >= 5) return "moderate";
     return "low";
   }
-  if (sport === "Hike") {
+  if (isHikeLikeActivity(act)) {
     return (movMin >= 90 || elevM >= 350) ? "high" : "moderate";
   }
   if (isRideSport(sport)) {
@@ -8216,7 +8349,7 @@ function estimateWatchLegImpact(act, customPreset) {
   if (isRowSport(sport)) {
     return movMin >= 35 ? "moderate" : "low";
   }
-  return "low";
+  return movMin >= 90 ? "moderate" : "low";
 }
 
 function classifyStravaCardioForSheetAndRotation(rec) {
@@ -8224,12 +8357,13 @@ function classifyStravaCardioForSheetAndRotation(rec) {
   const movMin = Number(rec.moving_time || rec.elapsed_time || 0) / 60;
   const distKm = Number(rec.distance || 0) / 1000;
   const preset = rec.intervalPreset || "";
+  const hikeLike = isHikeLikeActivity(rec);
 
   let sheetEx = "Continuous Easy Base Run";
   let rotationSessionId = null;
 
-  if (isRunSport(sport) || sport === "Hike") {
-    const isLong = preset === "long_run" || preset === "downhill" || Number(rec.workout_type) === 2 || sport === "TrailRun" && movMin >= 45 || movMin >= 55 || distKm >= 10 || (sport === "Hike" && movMin >= 60);
+  if (isRunSport(sport) || hikeLike) {
+    const isLong = preset === "long_run" || preset === "downhill" || Number(rec.workout_type) === 2 || (sport === "TrailRun" && movMin >= 45) || movMin >= 55 || distKm >= 10 || (hikeLike && movMin >= 55);
     if (isLong) {
       sheetEx = "Mountain Trail Long Run / Power-Hike (Weekday Long Day)";
       rotationSessionId = "long_run";
@@ -8244,6 +8378,8 @@ function classifyStravaCardioForSheetAndRotation(rec) {
     } else if (preset === "strides") {
       sheetEx = "Post-Easy Run Strides & Short Hill Sprints";
       if (appState.phase === "3") rotationSessionId = "easy_run_strides";
+    } else if (hikeLike) {
+      sheetEx = "Mountain Trail Long Run / Power-Hike (Weekday Long Day)";
     } else {
       sheetEx = "Continuous Easy Base Run";
       if (appState.phase === "3") rotationSessionId = "easy_run_strides";
@@ -8333,6 +8469,7 @@ let __pullStravaInFlight = false;
 
 async function pullActivitiesFromStrava(options) {
   const opts = options || {};
+  const isBlanket = !!opts.blanket;
   if (__pullStravaInFlight) return;
   const hasCreds = !!(appState.stravaClientId && appState.stravaClientSecret && appState.stravaRefreshToken);
   if (!hasCreds && !appState.gasUrl) {
@@ -8345,27 +8482,94 @@ async function pullActivitiesFromStrava(options) {
 
   __pullStravaInFlight = true;
   const pullBtn = document.getElementById("pullStravaModalBtn");
+  const blanketBtn = document.getElementById("blanketPullStravaModalBtn");
   const statusLine = document.getElementById("stravaPullStatusLine");
-  if (pullBtn) pullBtn.textContent = "⏳ Fetching from Strava...";
-  if (statusLine) statusLine.textContent = "Contacting Strava API...";
+  if (pullBtn && !isBlanket) pullBtn.textContent = "⏳ Fetching from Strava...";
+  if (blanketBtn && isBlanket) blanketBtn.textContent = "⏳ Blanket Pulling All Strava...";
+  if (statusLine) statusLine.textContent = isBlanket ? "Blanket-fetching all Strava activities (bypassing cache & filters)..." : "Contacting Strava API...";
 
   try {
     let rawActivities = null;
     let needsReadPermission = false;
-    const accessToken = await getValidStravaAccessToken(false);
-    if (accessToken) {
-      const resp = await fetch("https://www.strava.com/api/v3/athlete/activities?per_page=25", {
-        headers: { "Authorization": `Bearer ${accessToken}` }
-      });
-      if (resp.ok) {
+    let lastErrorDetail = "";
+    const perPage = isBlanket ? 100 : 50;
+    const maxPages = isBlanket ? 2 : 1;
+
+    const fetchDirectPages = async (token) => {
+      const collected = [];
+      for (let page = 1; page <= maxPages; page++) {
+        const resp = await fetch(`https://www.strava.com/api/v3/athlete/activities?per_page=${perPage}&page=${page}&_ts=${Date.now()}`, {
+          cache: "no-store",
+          headers: { "Authorization": `Bearer ${token}` }
+        });
+        if (!resp.ok) {
+          return { ok: false, status: resp.status };
+        }
         const json = await resp.json();
-        if (Array.isArray(json)) rawActivities = json;
-      } else if (resp.status === 401 || resp.status === 403) {
+        if (!Array.isArray(json)) return { ok: false, status: 500 };
+        collected.push(...json);
+        if (json.length < perPage) break;
+      }
+      return { ok: true, activities: collected };
+    };
+
+    let accessToken = await getValidStravaAccessToken(false);
+    if (accessToken) {
+      let directRes = await fetchDirectPages(accessToken);
+      if (!directRes.ok && directRes.status === 401) {
+        // Cached access token may have expired or been revoked -> force refresh once before giving up!
+        accessToken = await getValidStravaAccessToken(true);
+        if (accessToken) {
+          directRes = await fetchDirectPages(accessToken);
+        }
+      }
+      if (directRes.ok) {
+        rawActivities = directRes.activities;
+      } else if (directRes.status === 403 || (directRes.status === 401 && accessToken)) {
         needsReadPermission = true;
+      } else {
+        lastErrorDetail = `HTTP ${directRes.status}`;
       }
     }
 
-    if (needsReadPermission) {
+    // Fallback via Google Apps Script backend (uses stored ScriptProperties refresh token if local device token was rotated)
+    if (!rawActivities && appState.gasUrl) {
+      try {
+        const r = await fetch(appState.gasUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            key: getBackendAuthKey(),
+            action: "fetchStravaActivities",
+            payload: {
+              perPage,
+              blanket: isBlanket,
+              pages: maxPages,
+              preferStoredToken: !accessToken,
+              clientId: appState.stravaClientId || "",
+              clientSecret: appState.stravaClientSecret || "",
+              refreshToken: accessToken ? (appState.stravaRefreshToken || "") : ""
+            }
+          })
+        });
+        const d = await r.json();
+        if (d && d.ok && Array.isArray(d.activities)) {
+          rawActivities = d.activities;
+          needsReadPermission = false;
+          if (d.newRefreshToken && d.newRefreshToken !== appState.stravaRefreshToken) {
+            appState.stravaRefreshToken = d.newRefreshToken;
+            appState.cloudStravaRefreshToken = d.newRefreshToken;
+            saveDraftState();
+          }
+        } else if (d && d.error) {
+          lastErrorDetail = d.error;
+        }
+      } catch (e) {
+        lastErrorDetail = String(e && e.message ? e.message : e);
+      }
+    }
+
+    if (needsReadPermission && !rawActivities) {
       const reauthBanner = document.getElementById("stravaReauthBanner");
       if (reauthBanner) reauthBanner.style.display = "block";
       const connBadge = document.getElementById("stravaConnectionBadge");
@@ -8375,43 +8579,21 @@ async function pullActivitiesFromStrava(options) {
       }
       if (statusLine) {
         statusLine.innerHTML = `<div style="padding:8px 10px; border-radius:8px; background:rgba(252,76,2,0.16); border:1px solid #fc4c02; color:#fed7aa; font-size:12px;">
-          ⚠️ Your old Strava token only allowed uploads. Tap <button class="btn btn-strava btn-xs" onclick="openStravaOAuthAuthorizeUrl()">🔗 1. Authorize Strava</button> then paste the redirected URL into <button class="btn btn-outline btn-xs" onclick="closeActivityModal(); openSettingsModal();">⚙️ Settings</button>!
+          ⚠️ Strava token lacks read scope or expired. Tap <button class="btn btn-strava btn-xs" onclick="openStravaOAuthAuthorizeUrl()">🔗 1. Authorize Strava</button> then paste the redirected URL into <button class="btn btn-outline btn-xs" onclick="closeActivityModal(); openSettingsModal();">⚙️ Settings</button>!
         </div>`;
       }
       if (opts.interactive) {
-        showToast("⚠️ Tap '🔗 1. Authorize Strava' in ⚙️ Settings to grant read permission!", 6500);
+        showToast("⚠️ Tap '🔗 1. Authorize Strava' in ⚙️ Settings to refresh read permission!", 6500);
       }
       return;
     }
 
-    if (!rawActivities && appState.gasUrl && hasCreds) {
-      try {
-        const r = await fetch(appState.gasUrl, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            key: getBackendAuthKey(),
-            action: "fetchStravaActivities",
-            payload: {
-              perPage: 25,
-              clientId: appState.stravaClientId,
-              clientSecret: appState.stravaClientSecret,
-              refreshToken: appState.stravaRefreshToken
-            }
-          })
-        });
-        const d = await r.json();
-        if (d && d.ok && Array.isArray(d.activities)) {
-          rawActivities = d.activities;
-        }
-      } catch (e) {}
-    }
-
     if (!Array.isArray(rawActivities)) {
+      const detailSuffix = lastErrorDetail ? ` (${lastErrorDetail})` : "";
       if (opts.interactive) {
-        showToast("⚠️ Could not fetch Strava activities — check ⚙️ Strava Settings.", 5000);
+        showToast(`⚠️ Could not fetch Strava activities${detailSuffix} — check ⚙️ Strava Settings.`, 5500);
       }
-      if (statusLine) statusLine.textContent = "Could not reach Strava — verify Client ID, Secret & Authorize URL in ⚙️ Settings.";
+      if (statusLine) statusLine.textContent = `Could not reach Strava${detailSuffix} — verify Client ID, Secret & Authorize URL in ⚙️ Settings.`;
       return;
     }
 
@@ -8421,11 +8603,13 @@ async function pullActivitiesFromStrava(options) {
     if (!appState.stravaActivities) appState.stravaActivities = {};
     if (!appState.stravaReviewedIds) appState.stravaReviewedIds = {};
     if (!appState.stravaSyncedWorkouts) appState.stravaSyncedWorkouts = {};
+    if (!appState.sheetStravaIds) appState.sheetStravaIds = {};
 
     let importedCardioCount = 0;
-    let newlySeenCardioCount = 0;
+    let queuedToSheetCount = 0;
 
-    // Process oldest -> newest so history order stays chronological
+    // Process oldest -> newest so history order stays chronological.
+    // Blanket-import ALL non-app-uploaded Strava activities regardless of sport_type!
     const chronological = rawActivities.slice().reverse();
     chronological.forEach(act => {
       if (!act || !act.id) return;
@@ -8433,31 +8617,7 @@ async function pullActivitiesFromStrava(options) {
       const sport = act.sport_type || act.type || "Workout";
       const dateStr = String(act.start_date_local || act.start_date || "").slice(0, 10) || getTodayIso();
 
-      if (WATCH_CARDIO_SPORTS.has(sport)) {
-        importedCardioCount++;
-        const prev = appState.stravaActivities[idStr];
-        const isBrandNew = !prev;
-        if (isBrandNew) newlySeenCardioCount++;
-
-        const merged = Object.assign({}, prev || {}, {
-          id: idStr,
-          name: act.name || getSportIconAndLabel(sport).label,
-          sport_type: sport,
-          date: dateStr,
-          start_date_local: act.start_date_local || "",
-          distance: Number(act.distance || 0),
-          moving_time: Number(act.moving_time || act.elapsed_time || 0),
-          elapsed_time: Number(act.elapsed_time || act.moving_time || 0),
-          total_elevation_gain: Number(act.total_elevation_gain || 0),
-          average_heartrate: act.average_heartrate || null,
-          max_heartrate: act.max_heartrate || null,
-          workout_type: typeof act.workout_type === "number" ? act.workout_type : (prev ? prev.workout_type : 0)
-        });
-
-        // Queue to Google Sheet if brand new to this phone
-        upsertStravaCardioIntoHistoryAndSheet(merged, isBrandNew);
-      } else {
-        // Non-cardio workout already on Strava -> record by date+title so we never duplicate it!
+      if (isOwnAppUploadedStravaActivity(act)) {
         const phaseObj = WORKOUT_TEMPLATES[appState.phase] || WORKOUT_TEMPLATES["1a"];
         Object.values(phaseObj.sessions || {}).forEach(sess => {
           const expectedTitle = `🏔️ ${sess.name.replace(/^[^:]+:\s*/, "").split("—")[0].trim()}`.toLowerCase();
@@ -8474,23 +8634,56 @@ async function pullActivitiesFromStrava(options) {
             }
           }
         });
+        return;
+      }
+
+      if (WATCH_CARDIO_SPORTS.has(sport) || isBlanket || !isOwnAppUploadedStravaActivity(act)) {
+        importedCardioCount++;
+        const prev = appState.stravaActivities[idStr];
+        const isBrandNew = !prev;
+        const missingFromSheet = !appState.sheetStravaIds[idStr];
+        const shouldQueueToSheet = isBrandNew || missingFromSheet || isBlanket;
+        if (shouldQueueToSheet) queuedToSheetCount++;
+
+        const merged = Object.assign({}, prev || {}, {
+          id: idStr,
+          name: act.name || getSportIconAndLabel(sport).label,
+          sport_type: sport,
+          date: dateStr,
+          start_date_local: act.start_date_local || "",
+          distance: Number(act.distance || 0),
+          moving_time: Number(act.moving_time || act.elapsed_time || 0),
+          elapsed_time: Number(act.elapsed_time || act.moving_time || 0),
+          total_elevation_gain: Number(act.total_elevation_gain || 0),
+          average_heartrate: act.average_heartrate || null,
+          max_heartrate: act.max_heartrate || null,
+          workout_type: typeof act.workout_type === "number" ? act.workout_type : (prev ? prev.workout_type : 0)
+        });
+
+        upsertStravaCardioIntoHistoryAndSheet(merged, shouldQueueToSheet);
       }
     });
 
+    window.__lastStravaPullEpochMs = Date.now();
     appState.lastStravaPullAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     saveDraftState();
     renderAll();
     renderStravaPulledActivitiesList();
 
-    if (newlySeenCardioCount > 0) {
+    if (queuedToSheetCount > 0) {
       flushUnsyncedRowsToSheet(true);
     }
 
+    const newestRaw = rawActivities[0];
+    const newestBit = newestRaw
+      ? ` • Newest on Strava: ${String(newestRaw.start_date_local || newestRaw.start_date || "").slice(0, 10)} [${newestRaw.sport_type || newestRaw.type || "?"}] "${newestRaw.name || "Activity"}"`
+      : " • (Strava returned 0 activities)";
+
     if (statusLine) {
-      statusLine.textContent = `✓ Pulled ${importedCardioCount} watch activities from Strava (${appState.lastStravaPullAt})`;
+      statusLine.textContent = `✓ ${isBlanket ? "Blanket-pulled" : "Pulled"} ${importedCardioCount} activities (${rawActivities.length} total from Strava)${newestBit} (${appState.lastStravaPullAt})`;
     }
     if (opts.interactive) {
-      showToast(`🟧 Synced ${importedCardioCount} watch activities from Strava!`);
+      showToast(`🟧 ${isBlanket ? "Blanket-synced" : "Synced"} ${importedCardioCount} Strava activities!${newestRaw ? " Newest: " + (newestRaw.name || "") : ""}`);
     }
 
     // Check if there is a recent unreviewed Run (within last 7 days) -> prompt "Do you want to update intervals...?"
@@ -8503,7 +8696,6 @@ async function pullActivitiesFromStrava(options) {
     });
 
     if (unreviewedRecentRuns.length > 0) {
-      // Prompt for the newest unreviewed run!
       await openStravaIntervalModal(String(unreviewedRecentRuns[0].id), true);
     }
   } catch (e) {
@@ -8511,7 +8703,8 @@ async function pullActivitiesFromStrava(options) {
     if (opts.interactive) showToast("⚠️ Error pulling from Strava.");
   } finally {
     __pullStravaInFlight = false;
-    if (pullBtn) pullBtn.textContent = "⬇️ Pull Latest Runs / Rides / Rows from Strava";
+    if (pullBtn) pullBtn.textContent = "⬇️ Pull Latest from Strava";
+    if (blanketBtn) blanketBtn.textContent = "🌐 Blanket Pull All Strava";
   }
 }
 
@@ -9395,11 +9588,11 @@ function computeRecommendation() {
   const phaseObj = WORKOUT_TEMPLATES[appState.phase] || WORKOUT_TEMPLATES["1a"];
   const baseRot = appState.phase === "1a"
     ? ["lower_1a", "upper_1a", "long_run", "skill_sweep", "mobility"]
-    : phaseObj.rotationOrder.filter(sid => sid !== "quick_fullbody" && sid !== "quick_mobility" && sid !== "floor_hang" && sid !== "custom_workout" && sid !== "upper_lowerflex_combo");
+    : phaseObj.rotationOrder.filter(sid => sid !== "quick_fullbody" && sid !== "basic_strength" && sid !== "quick_mobility" && sid !== "floor_hang" && sid !== "custom_workout" && sid !== "upper_lowerflex_combo");
   const sessions = phaseObj.sessions;
 
   const workoutEntries = appState.history.filter(h => h.type === "workout" && h.sessionId);
-  const adHocIds = new Set(["custom_workout", "quick_fullbody", "quick_mobility", "floor_hang", "upper_lowerflex_combo", "outdoor_combo", "home_catchup"]);
+  const adHocIds = new Set(["custom_workout", "basic_strength", "quick_fullbody", "quick_mobility", "floor_hang", "upper_lowerflex_combo", "outdoor_combo", "home_catchup"]);
   const lastRotWorkout = [...workoutEntries].reverse().find(h => !adHocIds.has(h.sessionId)) || (workoutEntries.length > 0 ? workoutEntries[workoutEntries.length - 1] : null);
 
   const recentHighLegActivity = appState.history.slice(-3).reverse().find(h =>
@@ -9461,6 +9654,15 @@ function renderRecommendationAndRotation() {
     altBtn.onclick = () => selectSession(rec.altId);
     btnContainer.appendChild(altBtn);
   }
+
+  const basicBtn = document.createElement("button");
+  basicBtn.className = "btn btn-outline btn-sm";
+  basicBtn.style.borderColor = "rgba(251,191,36,0.75)";
+  basicBtn.style.color = "#fde68a";
+  basicBtn.textContent = "🏋️ Basic Strength (Squat/Bench/Pull)";
+  basicBtn.onclick = () => selectSession("basic_strength");
+  btnContainer.appendChild(basicBtn);
+
   const ulfBtn = document.createElement("button");
   ulfBtn.className = "btn btn-success btn-sm";
   ulfBtn.textContent = "💪+🧘 Upper Strength + Lower Flex Combo";
@@ -10025,13 +10227,13 @@ function renderExerciseCard(ex, draft, isWarmup, isCustom, customIdx, orderIdx, 
     let matchedAct = pulledList.find(a => {
       if (a.date !== targetDate) return false;
       if (wantsRow) return isRowSport(a.sport_type) || isRideSport(a.sport_type) || isRunSport(a.sport_type);
-      return isRunSport(a.sport_type) || a.sport_type === "Hike";
+      return isRunSport(a.sport_type) || isHikeLikeActivity(a);
     });
     if (!matchedAct) {
       const threeDaysAgo = new Date(Date.now() - 3 * 86400 * 1000).toISOString().slice(0, 10);
       matchedAct = pulledList.find(a => {
         if ((a.date || "") < threeDaysAgo) return false;
-        return wantsRow ? isRowSport(a.sport_type) : (isRunSport(a.sport_type) || a.sport_type === "Hike");
+        return wantsRow ? isRowSport(a.sport_type) : (isRunSport(a.sport_type) || isHikeLikeActivity(a));
       });
     }
 
@@ -12122,6 +12324,7 @@ function rebuildHistoryAndWorkoutsFromSheetRows(loggedRows) {
   if (!Array.isArray(loggedRows) || loggedRows.length === 0) return;
   if (!Array.isArray(appState.history)) appState.history = [];
   if (!appState.loggedWorkoutsByKey) appState.loggedWorkoutsByKey = {};
+  if (!appState.sheetStravaIds) appState.sheetStravaIds = {};
 
   const strengthByDate = {};
   const cardioRows = [];
@@ -12133,6 +12336,9 @@ function rebuildHistoryAndWorkoutsFromSheetRows(loggedRows) {
     const cat = String(r.category || "").trim();
     const notes = String(r.notes || "");
     const stravaMatch = notes.match(/\[Strava #(\d+)\]/i);
+    if (stravaMatch && stravaMatch[1]) {
+      appState.sheetStravaIds[stravaMatch[1]] = true;
+    }
     const isCardio = cat === "Engine & Conditioning" || !!stravaMatch || isWatchCardioExercise(rawEx) || /\b(biking|cycling|strava watch)\b/i.test(rawEx);
 
     if (isCardio) {
@@ -12283,9 +12489,12 @@ async function pullStateFromSheet(isInitialStartup) {
         appState.stravaClientSecret = cs.stravaClientSecret;
         restoredStravaFromCloud = true;
       }
-      if (!appState.stravaRefreshToken && cs.stravaRefreshToken) {
-        appState.stravaRefreshToken = cs.stravaRefreshToken;
-        restoredStravaFromCloud = true;
+      if (cs.stravaRefreshToken) {
+        appState.cloudStravaRefreshToken = cs.stravaRefreshToken;
+        if (!appState.stravaRefreshToken) {
+          appState.stravaRefreshToken = cs.stravaRefreshToken;
+          restoredStravaFromCloud = true;
+        }
       }
       if (restoredStravaFromCloud && typeof cs.stravaAuto === "boolean") {
         appState.stravaAuto = cs.stravaAuto;
@@ -12585,7 +12794,7 @@ renderAll();
 pullStateFromSheet(true).then(() => {
   return flushUnsyncedRowsToSheet(true);
 });
-if (!window.location.search.includes("code=") && appState.stravaClientId && appState.stravaClientSecret && appState.stravaRefreshToken) {
+if (!window.location.search.includes("code=") && ((appState.stravaClientId && appState.stravaClientSecret && appState.stravaRefreshToken) || appState.gasUrl)) {
   setTimeout(() => {
     flushPendingStravaUploads(true).then(() => {
       pullActivitiesFromStrava({ isStartup: true });
@@ -12601,6 +12810,9 @@ document.addEventListener("visibilitychange", () => {
     tickWorkoutClockDisplay();
     flushUnsyncedRowsToSheet(true);
     flushPendingStravaUploads(true);
+    if (Date.now() - (window.__lastStravaPullEpochMs || 0) > 120000) {
+      pullActivitiesFromStrava({ interactive: false });
+    }
   }
 });
 document.addEventListener("keydown", (e) => {
