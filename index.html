@@ -932,10 +932,16 @@
     </div>
   </div>
 
-  <!-- FOCUS MODE & ADD ANY EXERCISE BAR -->
+  <!-- FOCUS MODE, CLEAN SLATE & ADD ANY EXERCISE BAR -->
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:6px; flex-wrap:wrap;">
-    <button class="btn btn-primary" style="flex:1;" onclick="openAddExerciseModal()">
-      ➕ Add Any Exercise (Sit-Up, Back Ext, Free-Text...)
+    <button class="btn btn-primary" style="flex:1; min-width:170px;" onclick="openAddExerciseModal()">
+      ➕ Add Lift (Squat, Bench, Pull-Up...)
+    </button>
+    <button class="btn btn-outline btn-sm" style="color:#fca5a5; border-color:rgba(248,113,113,0.55);" onclick="startCleanSession(false)" title="Wipe any old checkmarks/extras in this session and start clean">
+      🧹 Start Clean
+    </button>
+    <button class="btn btn-outline btn-sm" onclick="clearPrefilledBoxesInSession()" title="Clear pre-filled kg/reps boxes to start blank (keeps 'Last:' reference above each lift)">
+      ⬜ Blank Boxes
     </button>
     <button class="btn btn-outline btn-sm" id="toggleCustomBuilderBtn" style="color:#5eead4; border-color:rgba(45,212,191,0.5);" onclick="toggleCustomBuilderPanel()" title="Open Quick Free-Text Builder & Live Gap Analysis">
       ✏️ Free-Text &amp; Gaps
@@ -1746,20 +1752,22 @@ WORKOUT_TEMPLATES["4"] = JSON.parse(JSON.stringify(WORKOUT_TEMPLATES["1b"]));
 WORKOUT_TEMPLATES["4"].label = "Phase 4: Final Realization (Weeks 51–61)";
 
 const QUICK_ADD_EXERCISES = [
-  { name: "Sit-Up (Strict / Ab-Mat / Weighted or Decline)", pair: "Anterior Core", defaultReps: "8–12", defaultHold: "20", cue: "3–4s segmental eccentric roll-down -> brief bottom stretch (+ optional 20s hollow/mid hold)" },
-  { name: "Back Extension + Isometric Sørensen Hold (Roman Chair / Prone Arch)", pair: "Core / GHR", defaultReps: "45s hold", defaultHold: "45", cue: "Isometric GHR / Roman Chair hold" },
-  { name: "Strict Side Plank (Short-Lever -> Full Isometric Hold)", pair: "Lateral Core", defaultReps: "15–30s/side", defaultHold: "15", cue: "Elbow under shoulder, glutes & hips stacked" },
-  { name: "Front Plank / RKC Plank or Hollow-Body Hold", pair: "Anterior Core", defaultReps: "35–45s hold", defaultHold: "35", cue: "Max-tension RKC plank or hollow hold" },
-  { name: "Copenhagen Plank (Side Plank Adduction)", pair: "Adductor Core", defaultReps: "20s/side", defaultHold: "20", cue: "Short-lever or full-lever adduction hold" },
-  { name: "Freestanding Straight Handstand", pair: "Skill", defaultReps: "5 min", defaultHold: "", cue: "Short sub-maximal holds" },
-  { name: "Deep Step-Up (High Box; Rotate Mid-Range Step-Up / Step-Down)", pair: "Single-Leg", defaultReps: "6/leg", defaultHold: "", cue: "Knee at/above hip height, slow lowering" },
-  { name: "Standing Cable / Band Pallof Press + Overhead Raise", pair: "Anti-Rotation", defaultReps: "8/side", defaultHold: "", cue: "2s press + 2–3s overhead hold" },
-  { name: "Heavy Single-Arm KB Suitcase Carry", pair: "Carry", defaultReps: "45s/side", defaultHold: "45", cue: "Ribs stacked, zero lean" },
-  { name: "Glute-Ham Raise (GHR) or Nordic Hamstring Curl", pair: "Hamstrings", defaultReps: "10", defaultHold: "20", cue: "Slow eccentric + hold" },
-  { name: "3-Angle Deficit Jefferson Curl (Center; 45° Rotated Unloaded/Removed)", pair: "Decompression", defaultReps: "5", defaultHold: "25", cue: "Light load segmental curl" },
-  { name: "Deep German Hang / Skin-the-Cat (Feet-Supported if needed)", pair: "Shoulder Ext", defaultReps: "3 + 20s", defaultHold: "20", cue: "Slow Skin-the-Cat into 20s German Hang" },
-  { name: "Bench Pigeon Good Morning (Unloaded or Light Plate Only)", pair: "ATG Hip #1", defaultReps: "6/side", defaultHold: "20", cue: "ATG Hip #1: Head-to-Foot Bench Pigeon Good Morning" },
-  { name: "Loaded Seated Butterfly (Groin \"Knees to Floor\" — ATG Hip #2)", pair: "ATG Hip #2", defaultReps: "6 + 25s", defaultHold: "25", cue: "ATG Hip #2: Knees-to-Floor Loaded Butterfly" }
+  { shortLabel: "Back Squat", name: "Barbell Back Squat (Low-Bar or High-Bar)", pair: "Squat", sets: 3, defaultReps: "5", defaultHold: "", cue: "3×5 @ RPE 6–7.5 (3s eccentric, crisp stand)" },
+  { shortLabel: "Bench Press", name: "Barbell Flat Bench Press (Paused)", pair: "Push", sets: 3, defaultReps: "5", defaultHold: "", cue: "3×5 @ RPE 6–7.5 (2s lower, 1s chest pause)" },
+  { shortLabel: "Pull-Up", name: "Weighted Pull-Up / Chin-Up", pair: "Pull", sets: 3, defaultReps: "5", defaultHold: "", cue: "Full dead-hang reset, active scap pull" },
+  { shortLabel: "Deadlift", name: "Barbell Conventional Deadlift", pair: "Hinge", sets: 3, defaultReps: "5", defaultHold: "", cue: "Dead-stop reset each rep; lats packed" },
+  { shortLabel: "Strict OHP", name: "Barbell Overhead Press (OHP Strict)", pair: "Overhead", sets: 3, defaultReps: "5", defaultHold: "", cue: "Ribs stacked, glutes locked" },
+  { shortLabel: "Pendlay / BB Row", name: "Barbell Pendlay Row (Strict Dead-Stop from Floor)", pair: "Row", sets: 3, defaultReps: "6", defaultHold: "", cue: "Horizontal pull balance to Bench" },
+  { shortLabel: "RDL / Good Morning", name: "Wide-Stance Deficit RDL or Seated Pancake Good Morning", pair: "Hinge", sets: 3, defaultReps: "6", defaultHold: "", cue: "Hips back over heels, active back extensors" },
+  { shortLabel: "Deep Dip", name: "Weighted Deep Dip (Rings or Bars)", pair: "Push", sets: 3, defaultReps: "6", defaultHold: "", cue: "Controlled deep stretch, shoulders depressed" },
+  { shortLabel: "ATG Squat", name: "ATG Squat or Weighted Pistol Squat", pair: "Quad", sets: 3, defaultReps: "5", defaultHold: "20", cue: "4s eccentric + bottom hover" },
+  { shortLabel: "Sit-Up", name: "Sit-Up (Strict / Ab-Mat / Weighted or Decline)", pair: "Anterior Core", sets: 3, defaultReps: "8–12", defaultHold: "", cue: "3–4s segmental eccentric roll-down" },
+  { shortLabel: "Back Ext + Hold", name: "Back Extension + Isometric Sørensen Hold (Roman Chair / Prone Arch)", pair: "Core / GHR", sets: 2, defaultReps: "45s hold", defaultHold: "45", cue: "Isometric GHR / Roman Chair hold" },
+  { shortLabel: "Side Plank", name: "Strict Side Plank (Short-Lever -> Full Isometric Hold)", pair: "Lateral Core", sets: 2, defaultReps: "25s/side", defaultHold: "25", cue: "Elbow under shoulder, glutes & hips stacked" },
+  { shortLabel: "RKC Plank", name: "Front Plank / RKC Plank or Hollow-Body Hold", pair: "Anterior Core", sets: 2, defaultReps: "35–45s hold", defaultHold: "35", cue: "Max-tension RKC plank or hollow hold" },
+  { shortLabel: "GHR / Nordic", name: "Glute-Ham Raise (GHR) or Nordic Hamstring Curl", pair: "Hamstrings", sets: 2, defaultReps: "6", defaultHold: "20", cue: "Slow eccentric + tucked pelvis" },
+  { shortLabel: "Deep Step-Up", name: "Deep Step-Up (High Box; Rotate Mid-Range Step-Up / Step-Down)", pair: "Single-Leg", sets: 2, defaultReps: "6/leg", defaultHold: "", cue: "Knee at/above hip height, slow lowering" },
+  { shortLabel: "Jefferson Curl", name: "3-Angle Deficit Jefferson Curl (Center; 45° Rotated Unloaded/Removed)", pair: "Decompression", sets: 2, defaultReps: "5", defaultHold: "25", cue: "Light load segmental curl" }
 ];
 
 const MASTER_CATALOG = [
@@ -6288,8 +6296,205 @@ function getSavedFreeTextExercises() {
   return out;
 }
 
+function stemExerciseToken(tok) {
+  let t = String(tok || "").toLowerCase().trim();
+  if (!t || t.length <= 2) return t;
+  if (t === "calves") return "calf";
+  if (t === "carries") return "carry";
+  if (t === "flies") return "fly";
+  if (t.endsWith("ches") || t.endsWith("shes") || t.endsWith("sses") || t.endsWith("xes")) return t.slice(0, -2);
+  if (t.endsWith("s") && !t.endsWith("ss") && !t.endsWith("us")) return t.slice(0, -1);
+  return t;
+}
+
+function tokenizeExerciseText(str) {
+  const expanded = String(str || "")
+    .toLowerCase()
+    .replace(/\bpullups?\b/g, "pull up")
+    .replace(/\bchinups?\b/g, "chin up")
+    .replace(/\bpushups?\b/g, "push up")
+    .replace(/\bsitups?\b/g, "sit up")
+    .replace(/\bstepups?\b/g, "step up")
+    .replace(/\bmuscleups?\b/g, "muscle up")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+  if (!expanded) return [];
+  return expanded.split(/\s+/).map(stemExerciseToken).filter(Boolean);
+}
+
+const EXERCISE_SEARCH_SYNONYMS = {
+  ohp: ["overhead"],
+  rdl: ["rdl", "romanian"],
+  db: ["dumbbell"],
+  bb: ["barbell"],
+  kb: ["kettlebell"],
+  ghr: ["nordic"],
+  hspu: ["handstand"],
+  dl: ["deadlift"],
+  bw: ["bodyweight"]
+};
+
+let __searchableCatalogCache = null;
+function getSearchableExerciseCatalog() {
+  if (__searchableCatalogCache) return __searchableCatalogCache;
+  const seen = new Set();
+  const out = [];
+  const pushClean = (raw) => {
+    const c = cleanExerciseTitle(raw);
+    if (!c) return;
+    const low = c.toLowerCase();
+    if (seen.has(low)) return;
+    if (isWatchCardioExercise(c)) return;
+    seen.add(low);
+    out.push(c);
+  };
+  // Put core compound barbell & bodyweight lifts first so broad queries ("squats", "bench", "pull ups", "rows") rank them #1
+  [
+    "Barbell Back Squat (Low-Bar or High-Bar)",
+    "Barbell Flat Bench Press (Paused)",
+    "Weighted Pull-Up / Chin-Up",
+    "Barbell Conventional Deadlift",
+    "Barbell Overhead Press (OHP Strict)",
+    "Barbell Pendlay Row (Strict Dead-Stop from Floor)",
+    "Wide-Stance Deficit RDL or Seated Pancake Good Morning",
+    "Weighted Deep Dip (Rings or Bars)",
+    "ATG Squat or Weighted Pistol Squat",
+    "Feet-Elevated Inverted Row (Rings or Bar)",
+    "ATG Split Squat",
+    "Back Extension + Isometric Sørensen Hold (Roman Chair / Prone Arch)",
+    "Sit-Up (Strict / Ab-Mat / Weighted or Decline)",
+    "Strict Side Plank (Short-Lever -> Full Isometric Hold)"
+  ].forEach(pushClean);
+
+  (MASTER_CATALOG || []).forEach(pushClean);
+  (QUICK_ADD_EXERCISES || []).forEach(it => pushClean(it.name));
+  if (typeof EXERCISE_ALTERNATIVES === "object" && EXERCISE_ALTERNATIVES) {
+    Object.values(EXERCISE_ALTERNATIVES).forEach(entry => {
+      const list = Array.isArray(entry) ? entry : [...(entry && entry.near ? entry.near : []), ...(entry && entry.far ? entry.far : [])];
+      list.forEach(alt => {
+        if (alt && alt.title) pushClean(alt.title);
+      });
+    });
+  }
+  __searchableCatalogCache = out;
+  return out;
+}
+
+function scoreExerciseSearchMatch(candidateName, rawQuery) {
+  const qTokens = tokenizeExerciseText(rawQuery);
+  if (qTokens.length === 0) return 1;
+  const candLower = String(candidateName || "").toLowerCase();
+  const candMain = candLower.split("(")[0].trim();
+  const candTokens = tokenizeExerciseText(candidateName);
+  const mainTokens = tokenizeExerciseText(candMain);
+
+  for (const qt of qTokens) {
+    const synList = EXERCISE_SEARCH_SYNONYMS[qt] ? [qt, ...EXERCISE_SEARCH_SYNONYMS[qt]] : [qt];
+    const tokenHit = synList.some(st =>
+      candTokens.some(ct => ct === st || ct.startsWith(st) || (st.length >= 4 && ct.includes(st)))
+    );
+    if (!tokenHit) return 0;
+  }
+
+  let score = 10;
+  // Bonus for direct token hit vs synonym hit, prioritizing primary title (before parentheses)
+  qTokens.forEach(qt => {
+    if (mainTokens.some(mt => mt === qt)) score += 40;
+    else if (candTokens.some(ct => ct === qt)) score += 28;
+    else if (mainTokens.some(mt => mt.startsWith(qt))) score += 20;
+    else {
+      const synList = EXERCISE_SEARCH_SYNONYMS[qt] || [];
+      if (synList.some(st => mainTokens.some(mt => mt === st))) score += 18;
+      else if (synList.some(st => candTokens.some(ct => ct === st))) score += 12;
+    }
+  });
+  // Bonus for core strength lifts & previously logged exercises
+  if (/^barbell (back squat|flat bench|conventional deadlift|overhead press|pendlay row)/i.test(candidateName) || /^weighted (pull-up|deep dip)/i.test(candidateName)) {
+    score += 12;
+  }
+  if (typeof appState !== "undefined" && appState && appState.lastByExercise && appState.lastByExercise[candidateName]) {
+    score += 6;
+  }
+  score -= Math.min(8, Math.floor(candMain.length / 12));
+  return Math.max(1, score);
+}
+
+function searchCatalogExercisesSmart(rawQuery) {
+  const pool = getSearchableExerciseCatalog();
+  const q = String(rawQuery || "").trim();
+  if (!q) return pool.slice(0, 60);
+  const scored = [];
+  pool.forEach(name => {
+    const sc = scoreExerciseSearchMatch(name, q);
+    if (sc > 0) scored.push({ name, sc });
+  });
+  scored.sort((a, b) => b.sc - a.sc);
+  return scored.map(x => x.name);
+}
+
+function getSmartExerciseDefaults(name) {
+  const s = String(name || "").toLowerCase();
+  if (/plank|sørensen|sorensen|back extension|hollow-body|l-sit|suitcase carry|dead hang|german hang|handstand(?! push)/.test(s)) {
+    return { sets: 2, reps: "35–45s", hold: "40" };
+  }
+  if (/couch stretch|pigeon|butterfly|straddle|frog|lizard|saddle|butcher|thoracic meltdown|90\/90|floor sit/.test(s)) {
+    return { sets: 2, reps: "45s/side", hold: "45" };
+  }
+  if (/sit-up|sit up|crunch|leg raise|ab wheel|pallof|landmine/.test(s)) {
+    return { sets: 3, reps: "10", hold: "" };
+  }
+  if (/back squat|front squat|bench press|deadlift|overhead press|ohp|pendlay row|pull-up|chin-up|deep dip/.test(s)) {
+    return { sets: 3, reps: "5", hold: "" };
+  }
+  if (/rdl|good morning|row|push-up|pike|curl|pullover|triceps|step-up|split squat|cossack|calf|tibialis|ghr|nordic/.test(s)) {
+    return { sets: 3, reps: "6–8", hold: "" };
+  }
+  return { sets: 3, reps: "6", hold: "" };
+}
+
+function resolveShorthandExerciseName(rawName) {
+  const clean = String(rawName || "").trim();
+  const norm = tokenizeExerciseText(clean).join(" ");
+  const directMap = {
+    "squat": "Barbell Back Squat (Low-Bar or High-Bar)",
+    "back squat": "Barbell Back Squat (Low-Bar or High-Bar)",
+    "barbell squat": "Barbell Back Squat (Low-Bar or High-Bar)",
+    "atg squat": "ATG Squat or Weighted Pistol Squat",
+    "bench": "Barbell Flat Bench Press (Paused)",
+    "bench press": "Barbell Flat Bench Press (Paused)",
+    "flat bench": "Barbell Flat Bench Press (Paused)",
+    "barbell bench": "Barbell Flat Bench Press (Paused)",
+    "pull up": "Weighted Pull-Up / Chin-Up",
+    "chin up": "Weighted Pull-Up / Chin-Up",
+    "weighted pull up": "Weighted Pull-Up / Chin-Up",
+    "deadlift": "Barbell Conventional Deadlift",
+    "barbell deadlift": "Barbell Conventional Deadlift",
+    "conventional deadlift": "Barbell Conventional Deadlift",
+    "rdl": "Wide-Stance Deficit RDL or Seated Pancake Good Morning",
+    "deficit rdl": "Wide-Stance Deficit RDL or Seated Pancake Good Morning",
+    "good morning": "Wide-Stance Deficit RDL or Seated Pancake Good Morning",
+    "ohp": "Barbell Overhead Press (OHP Strict)",
+    "overhead press": "Barbell Overhead Press (OHP Strict)",
+    "shoulder press": "Barbell Overhead Press (OHP Strict)",
+    "strict press": "Barbell Overhead Press (OHP Strict)",
+    "military press": "Barbell Overhead Press (OHP Strict)",
+    "row": "Barbell Pendlay Row (Strict Dead-Stop from Floor)",
+    "barbell row": "Barbell Pendlay Row (Strict Dead-Stop from Floor)",
+    "pendlay row": "Barbell Pendlay Row (Strict Dead-Stop from Floor)",
+    "inverted row": "Feet-Elevated Inverted Row (Rings or Bar)",
+    "ring row": "Feet-Elevated Inverted Row (Rings or Bar)",
+    "dip": "Weighted Deep Dip (Rings or Bars)",
+    "deep dip": "Weighted Deep Dip (Rings or Bars)",
+    "sit up": "Sit-Up (Strict / Ab-Mat / Weighted or Decline)",
+    "back extension": "Back Extension + Isometric Sørensen Hold (Roman Chair / Prone Arch)",
+    "side plank": "Strict Side Plank (Short-Lever -> Full Isometric Hold)"
+  };
+  if (directMap[norm]) return directMap[norm];
+  return clean;
+}
+
 // Parses single or multi-exercise free-text input:
-// e.g. "Sit-Up", "Pendulum Squat 3x8", "Incline DB Press 3x10, Cable Row 4x12, Sit-Up 3x15"
+// e.g. "Squats, Bench, Pull ups, RDL", "Pendulum Squat 3x8", "Incline DB Press 3x10, Cable Row 4x12"
 function parseQuickFreeTextLines(rawText, fallbackSets) {
   const defaultSets = Math.max(1, Math.min(10, parseInt(fallbackSets, 10) || 3));
   const chunks = String(rawText || "")
@@ -6300,7 +6505,7 @@ function parseQuickFreeTextLines(rawText, fallbackSets) {
   chunks.forEach(chunk => {
     let name = chunk;
     let sets = defaultSets;
-    let reps = "8";
+    let reps = "";
     // Match trailing "3x10", "3 x 8-12", "4×6/side", "3x30s"
     const trailingScheme = name.match(/^(.*?)\s+(\d{1,2})\s*[x×]\s*(\d{1,3}(?:\s*[-–]\s*\d{1,3})?(?:\/side|\/leg|s)?)\s*$/i);
     if (trailingScheme && trailingScheme[1].trim()) {
@@ -6314,11 +6519,10 @@ function parseQuickFreeTextLines(rawText, fallbackSets) {
         sets = Math.max(1, Math.min(10, parseInt(trailingSetsOnly[2], 10) || defaultSets));
       }
     }
-    if (/^sit[-\s]?ups?$/i.test(name)) {
-      name = "Sit-Up (Strict / Ab-Mat / Weighted or Decline)";
-      if (!trailingScheme) reps = "10";
-    }
-    if (name) results.push({ name, sets, reps });
+    name = resolveShorthandExerciseName(name);
+    const defs = getSmartExerciseDefaults(name);
+    if (!reps) reps = defs.reps;
+    if (name) results.push({ name, sets, reps, hold: defs.hold });
   });
   return results;
 }
@@ -9381,9 +9585,25 @@ function loadState() {
     }
 
     const today = getTodayIso();
-    if (parsed.lastOpenedDay !== today && !parsed.workoutStartedAtMs) {
-      parsed.workoutDate = today;
-      parsed.lastOpenedDay = today;
+    // Expire abandoned workout clocks older than 8 hours so a forgotten timer never traps old drafts
+    if (parsed.workoutStartedAtMs && (Date.now() - Number(parsed.workoutStartedAtMs) > 8 * 3600 * 1000)) {
+      parsed.workoutStartedAtMs = 0;
+      parsed.workoutStartClockStr = "";
+    }
+    if (!parsed.workoutStartedAtMs) {
+      if (parsed.lastOpenedDay !== today) {
+        parsed.workoutDate = today;
+        parsed.lastOpenedDay = today;
+        parsed.drafts = {};
+      } else if (parsed.drafts && typeof parsed.drafts === "object") {
+        // Also prune any legacy un-stamped drafts left over from earlier days before v30
+        Object.keys(parsed.drafts).forEach(dk => {
+          const dr = parsed.drafts[dk];
+          if (!dr || !dr.updatedDay || dr.updatedDay !== today) {
+            delete parsed.drafts[dk];
+          }
+        });
+      }
     }
 
     return Object.assign({}, DEFAULT_STATE, parsed);
@@ -9735,6 +9955,7 @@ function getSessionKey() {
 
 function ensureSessionDraft() {
   const key = getSessionKey();
+  const today = getTodayIso();
   if (!appState.drafts[key]) {
     appState.drafts[key] = {
       customExercises: [],
@@ -9747,7 +9968,9 @@ function ensureSessionDraft() {
       openAltPicker: {},
       altFilterTab: {},
       openMovePicker: {},
-      exerciseOrder: null
+      exerciseOrder: null,
+      startBlankNumbers: false,
+      updatedDay: today
     };
   }
   const draft = appState.drafts[key];
@@ -10064,9 +10287,10 @@ function buildInitialSetsForExercise(ex, draft) {
   const prevSets = (setsEntry && Array.isArray(setsEntry.sets) && setsEntry.sets.length > 0)
     ? setsEntry.sets
     : null;
+  const useBlank = !!(draft && draft.startBlankNumbers);
   const out = [];
   for (let i = 0; i < count; i++) {
-    if (prevSets) {
+    if (prevSets && !useBlank) {
       const src = prevSets[i] || prevSets[prevSets.length - 1];
       out.push({
         load: src.load ?? "",
@@ -10075,7 +10299,7 @@ function buildInitialSetsForExercise(ex, draft) {
         done: false
       });
     } else {
-      // Never performed before -> leave completely empty!
+      // Never performed before (or user requested clean blank boxes) -> leave completely empty!
       out.push({
         load: "",
         reps: "",
@@ -11069,17 +11293,103 @@ function computeWorkoutAndRecentGapAnalysis(sessionObj, draft) {
   return { coveredPillars, missingPillars, neglected7d, totalExercises: allCurrent.length };
 }
 
+function pickExerciseFromQuickBuilderSearch(encodedName) {
+  const name = decodeURIComponent(encodedName || "");
+  if (!name) return;
+  const setsSel = document.getElementById("qbSetsSelect");
+  const chosenSets = parseInt(setsSel ? setsSel.value : "3", 10) || 3;
+  const defs = getSmartExerciseDefaults(name);
+  const inp = document.getElementById("qbFreeTextInput");
+  if (inp) inp.value = "";
+  addExerciseToSession(name, chosenSets, defs.reps, defs.hold, "Added from Custom Builder", "bottom");
+}
+
+function addExactCustomFromQuickBuilder(encodedRaw) {
+  const raw = decodeURIComponent(encodedRaw || "").trim();
+  if (!raw) return;
+  const setsSel = document.getElementById("qbSetsSelect");
+  const tagSel = document.getElementById("qbTagSelect");
+  const chosenSets = parseInt(setsSel ? setsSel.value : "3", 10) || 3;
+  const tagVal = tagSel ? tagSel.value : "auto";
+  saveCustomExerciseToMemory(raw, { tag: tagVal });
+  const inp = document.getElementById("qbFreeTextInput");
+  if (inp) inp.value = "";
+  addExerciseToSession(raw, chosenSets, "8", "", "Custom free-text exercise", "bottom");
+}
+
 function updateQuickBuilderPreview() {
   const inp = document.getElementById("qbFreeTextInput");
   const tagEl = document.getElementById("qbTagSelect");
   const prevEl = document.getElementById("qbDetectPreview");
+  const liveListEl = document.getElementById("qbLiveSearchResults");
   if (!inp || !prevEl) return;
   const raw = (inp.value || "").trim();
+  const chosenSets = parseInt(document.getElementById("qbSetsSelect")?.value || "3", 10) || 3;
+
   if (!raw) {
-    prevEl.innerHTML = `💡 Type one exercise (e.g. <code>Sit-Up</code> or <code>Cable Row 3x10</code>) or paste a whole comma/line list (e.g. <code>Incline DB Bench 3x8, Lat Pulldown 3x10, Sit-Up 3x12</code>).`;
+    if (liveListEl) {
+      liveListEl.style.display = "none";
+      liveListEl.innerHTML = "";
+    }
+    prevEl.innerHTML = `💡 Type <code>Squats</code>, <code>Bench</code>, <code>Pull ups</code>, <code>RDL</code>, <code>Rows</code> to tap-add from catalog — or paste a full comma list (e.g. <code>Squats 3x5, Bench 3x5, Pull ups 3x5, RDL 3x6</code>) and hit <b>+ Add</b>!`;
     return;
   }
-  const items = parseQuickFreeTextLines(raw, parseInt(document.getElementById("qbSetsSelect")?.value || "3", 10) || 3);
+
+  // If typing a single query (no commas/newlines), show live clickable search matches right below the input!
+  const isMultiList = /[\n,;]/.test(raw);
+  if (liveListEl && !isMultiList) {
+    const queryWithoutTrailingScheme = raw
+      .replace(/\s+\d{1,2}\s*[x×]\s*\d{1,3}(?:\s*[-–]\s*\d{1,3})?(?:\/side|\/leg|s)?\s*$/i, "")
+      .replace(/\s+\d{1,2}\s*sets?\s*$/i, "")
+      .trim();
+    const savedMatches = getSavedFreeTextExercises().filter(n => scoreExerciseSearchMatch(n, queryWithoutTrailingScheme) > 0).slice(0, 4);
+    const savedSet = new Set(savedMatches.map(s => s.toLowerCase()));
+    const catMatches = searchCatalogExercisesSmart(queryWithoutTrailingScheme).filter(n => !savedSet.has(n.toLowerCase())).slice(0, 7);
+
+    const rowsHtml = [];
+    savedMatches.forEach(name => {
+      const perf = appState.lastByExercise && appState.lastByExercise[name];
+      const perfStr = perf ? ` <span style="color:#93c5fd; font-size:11px;">(Last: ${escapeHtml(perf.load !== "" ? perf.load : "bw")}×${escapeHtml(perf.reps)})</span>` : "";
+      const enc = encodeURIComponent(name);
+      rowsHtml.push(`
+        <div onclick="pickExerciseFromQuickBuilderSearch('${enc}')" style="padding:9px 11px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:13px; background:rgba(168,85,247,0.1);">
+          <span><span class="badge badge-purple" style="margin-right:6px;">✏️ Saved</span><b>${escapeHtml(name)}</b>${perfStr}</span>
+          <span style="color:#d8b4fe; font-weight:800; white-space:nowrap; margin-left:8px;">+ Add (${chosenSets} sets)</span>
+        </div>
+      `);
+    });
+    catMatches.forEach(name => {
+      const defs = getSmartExerciseDefaults(name);
+      const perf = appState.lastByExercise && appState.lastByExercise[name];
+      const perfStr = perf ? ` <span style="color:#93c5fd; font-size:11px;">(Last: ${escapeHtml(perf.load !== "" ? perf.load : "bw")}×${escapeHtml(perf.reps)})</span>` : "";
+      const enc = encodeURIComponent(name);
+      rowsHtml.push(`
+        <div onclick="pickExerciseFromQuickBuilderSearch('${enc}')" style="padding:9px 11px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:13px;">
+          <span><b>${escapeHtml(name)}</b>${perfStr}</span>
+          <span style="color:#6ee7b7; font-weight:800; white-space:nowrap; margin-left:8px;">+ Add (${chosenSets}×${escapeHtml(defs.reps)})</span>
+        </div>
+      `);
+    });
+
+    const exactExists = [...savedMatches, ...catMatches].some(n => n.toLowerCase() === queryWithoutTrailingScheme.toLowerCase());
+    if (queryWithoutTrailingScheme && !exactExists) {
+      const encRaw = encodeURIComponent(queryWithoutTrailingScheme);
+      rowsHtml.push(`
+        <div onclick="addExactCustomFromQuickBuilder('${encRaw}')" style="padding:9px 11px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:13px; background:rgba(59,130,246,0.12);">
+          <span>➕ Add custom free-text exercise: <b>"${escapeHtml(queryWithoutTrailingScheme)}"</b></span>
+          <span style="color:#93c5fd; font-weight:800; white-space:nowrap; margin-left:8px;">+ Add Custom</span>
+        </div>
+      `);
+    }
+
+    liveListEl.innerHTML = rowsHtml.join("");
+    liveListEl.style.display = rowsHtml.length > 0 ? "block" : "none";
+  } else if (liveListEl) {
+    liveListEl.style.display = "none";
+    liveListEl.innerHTML = "";
+  }
+
+  const items = parseQuickFreeTextLines(raw, chosenSets);
   const explicitTag = tagEl ? tagEl.value : "auto";
   const badges = items.map(it => {
     let zones = classifyExerciseImpact(it.name).zones;
@@ -11087,10 +11397,10 @@ function updateQuickBuilderPreview() {
       const merged = new Set([...zones, ...CUSTOM_TAG_PROFILES[explicitTag].zones]);
       zones = Array.from(merged);
     }
-    const zText = zones.length > 0 ? zones.slice(0, 3).join(", ") : "unclassified — pick muscle focus if desired";
-    return `<b>${escapeHtml(it.name)}</b> (${it.sets}×${escapeHtml(it.reps)} → <i>${escapeHtml(zText)}</i>)`;
+    const zText = zones.length > 0 ? zones.slice(0, 3).join(", ") : "custom";
+    return `<b>${escapeHtml(it.name.split("(")[0].trim())}</b> (${it.sets}×${escapeHtml(it.reps)} → <i>${escapeHtml(zText)}</i>)`;
   });
-  prevEl.innerHTML = `🎯 Ready to add ${items.length} exercise${items.length > 1 ? "s" : ""}: ${badges.join(" • ")}`;
+  prevEl.innerHTML = `🎯 Pressing <b>+ Add</b> / Enter adds: ${badges.join(" • ")}`;
 }
 
 function addFromQuickBuilderInput() {
@@ -11110,7 +11420,7 @@ function addFromQuickBuilderInput() {
 
   items.forEach(it => {
     saveCustomExerciseToMemory(it.name, { tag: tagVal });
-    addExerciseToSession(it.name, it.sets, it.reps, "", "Custom free-text exercise", "bottom");
+    addExerciseToSession(it.name, it.sets, it.reps, it.hold || "", "Added from Custom Builder", "bottom");
   });
   inp.value = "";
   if (tagSel) tagSel.value = "auto";
@@ -11136,6 +11446,10 @@ function renderCustomWorkoutBuilder(sessionObj, draft) {
     return;
   }
 
+  // Preserve any in-progress typing in #qbFreeTextInput across re-renders!
+  const prevTyped = document.getElementById("qbFreeTextInput") ? document.getElementById("qbFreeTextInput").value : "";
+  const prevSetsVal = document.getElementById("qbSetsSelect") ? document.getElementById("qbSetsSelect").value : "3";
+
   const savedFreeText = getSavedFreeTextExercises();
   const gap = computeWorkoutAndRecentGapAnalysis(sessionObj, draft);
 
@@ -11147,23 +11461,30 @@ function renderCustomWorkoutBuilder(sessionObj, draft) {
         const prevSets = appState.lastSetsByExercise && appState.lastSetsByExercise[name];
         const sCnt = (prevSets && Array.isArray(prevSets.sets) && prevSets.sets.length > 0) ? prevSets.sets.length : 3;
         return `<span class="saved-ft-chip">
-          <span onclick="addExerciseToSession('${safeJs}', ${sCnt}, '8', '', 'Saved free-text exercise')">+ ${escapeHtml(name)}${escapeHtml(hint)}</span>
+          <span onclick="addExerciseToSession('${safeJs}', ${sCnt}, '8', '', 'Saved free-text exercise', 'bottom')">+ ${escapeHtml(name)}${escapeHtml(hint)}</span>
           <span class="saved-ft-del" title="Remove saved chip" onclick="event.stopPropagation(); removeSavedFreeTextExercise('${safeJs}'); renderExercises();">×</span>
         </span>`;
       }).join("")
-    : `<span style="font-size:11px; color:var(--muted);">Any free-text exercise you type auto-saves here (with previous load×reps memory &amp; Sheet sync).</span>`;
+    : "";
 
   const quickStaples = [
-    { label: "Sit-Up", name: "Sit-Up (Strict / Ab-Mat / Weighted or Decline)", sets: 3, reps: "10", hold: "" },
-    { label: "Pull-Up / Chin-Up", name: "Weighted Pull-Up / Chin-Up", sets: 3, reps: "5", hold: "20" },
-    { label: "Deep Dip / Bench", name: "Hand-Elevated Deficit Push-Up (Weighted or Archer)", sets: 3, reps: "8", hold: "20" },
+    { label: "Back Squat", name: "Barbell Back Squat (Low-Bar or High-Bar)", sets: 3, reps: "5", hold: "" },
+    { label: "Bench Press", name: "Barbell Flat Bench Press (Paused)", sets: 3, reps: "5", hold: "" },
+    { label: "Pull-Up / Chin-Up", name: "Weighted Pull-Up / Chin-Up", sets: 3, reps: "5", hold: "" },
+    { label: "Deadlift", name: "Barbell Conventional Deadlift", sets: 3, reps: "5", hold: "" },
+    { label: "RDL / Good Morning", name: "Wide-Stance Deficit RDL or Seated Pancake Good Morning", sets: 3, reps: "6", hold: "" },
+    { label: "Pendlay / BB Row", name: "Barbell Pendlay Row (Strict Dead-Stop from Floor)", sets: 3, reps: "6", hold: "" },
+    { label: "Strict OHP", name: "Barbell Overhead Press (OHP Strict)", sets: 3, reps: "5", hold: "" },
+    { label: "Deep Dip", name: "Weighted Deep Dip (Rings or Bars)", sets: 3, reps: "6", hold: "" },
     { label: "ATG Squat", name: "ATG Squat or Weighted Pistol Squat", sets: 3, reps: "5", hold: "20" },
-    { label: "Deficit RDL / GM", name: "Wide-Stance Deficit RDL or Seated Pancake Good Morning", sets: 3, reps: "8", hold: "20" },
-    { label: "Back Ext + Hold", name: "Back Extension + Isometric Sørensen Hold (Roman Chair / Prone Arch)", sets: 2, reps: "4 + 40s hold", hold: "40" }
+    { label: "Inverted Row", name: "Feet-Elevated Inverted Row (Rings or Bar)", sets: 3, reps: "6", hold: "" },
+    { label: "Back Ext + Hold", name: "Back Extension + Isometric Sørensen Hold (Roman Chair / Prone Arch)", sets: 2, reps: "4 + 40s hold", hold: "40" },
+    { label: "Sit-Up", name: "Sit-Up (Strict / Ab-Mat / Weighted or Decline)", sets: 3, reps: "10", hold: "" },
+    { label: "Side Plank", name: "Strict Side Plank (Short-Lever -> Full Isometric Hold)", sets: 2, reps: "25s/side", hold: "25" }
   ];
   const stapleChipsHtml = quickStaples.map(st => {
     const safeJs = st.name.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    return `<button class="chip" onclick="addExerciseToSession('${safeJs}', ${st.sets}, '${st.reps}', '${st.hold}', 'Quick-added staple')">+ ${escapeHtml(st.label)}</button>`;
+    return `<button class="chip" onclick="addExerciseToSession('${safeJs}', ${st.sets}, '${st.reps}', '${st.hold}', 'Quick-added compound staple', 'bottom')">+ ${escapeHtml(st.label)}</button>`;
   }).join("");
 
   const coveredPillsHtml = gap.coveredPillars.map(p =>
@@ -11172,9 +11493,8 @@ function renderCustomWorkoutBuilder(sessionObj, draft) {
 
   const missingPillsHtml = gap.missingPillars.map(p => {
     const safeFix = p.fixEx.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    const fixReps = p.fixEx.includes("Sit-Up") ? "10" : "6";
-    const fixHold = p.fixEx.includes("Sit-Up") ? "" : "20";
-    return `<button class="gap-pill missing" style="cursor:pointer;" title="Tap to add ${escapeHtml(p.fixEx)}" onclick="addExerciseToSession('${safeFix}', 2, '${fixReps}', '${fixHold}', 'Added to fill session gap')">
+    const defs = getSmartExerciseDefaults(p.fixEx);
+    return `<button class="gap-pill missing" style="cursor:pointer;" title="Tap to add ${escapeHtml(p.fixEx)}" onclick="addExerciseToSession('${safeFix}', ${defs.sets}, '${defs.reps}', '${defs.hold}', 'Added to fill session gap', 'bottom')">
       + ${escapeHtml(p.label)} <span style="opacity:0.8;">(${escapeHtml(p.fixShort)})</span>
     </button>`;
   }).join("");
@@ -11182,8 +11502,9 @@ function renderCustomWorkoutBuilder(sessionObj, draft) {
   const neglected7dHtml = gap.neglected7d.length > 0
     ? gap.neglected7d.slice(0, 6).map(z => {
         const safeFix = z.fixEx.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const defs = getSmartExerciseDefaults(z.fixEx);
         const shortZ = z.label.split("(")[0].trim();
-        return `<button class="gap-pill warn" style="cursor:pointer;" title="0 sets in last 7 days — tap to add ${escapeHtml(z.fixEx)}" onclick="addExerciseToSession('${safeFix}', 2, '6', '20', 'Added for 7-day neglected zone')">
+        return `<button class="gap-pill warn" style="cursor:pointer;" title="0 sets in last 7 days — tap to add ${escapeHtml(z.fixEx)}" onclick="addExerciseToSession('${safeFix}', ${defs.sets}, '${defs.reps}', '${defs.hold}', 'Added for 7-day neglected zone', 'bottom')">
           ⚠️ ${escapeHtml(shortZ)} → + ${escapeHtml(z.fixEx.split("(")[0].trim())}
         </button>`;
       }).join("")
@@ -11191,20 +11512,25 @@ function renderCustomWorkoutBuilder(sessionObj, draft) {
 
   container.innerHTML = `
     <div class="custom-builder-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
         <div style="font-size:13px; font-weight:800; color:#e9d5ff;">
-          ${isCustomSession ? "✏️ Custom / Free-Text Workout Builder (Logs to Sheet &amp; Strava)" : "✏️ Quick Free-Text Add &amp; Live Gap Check"}
+          ${isCustomSession ? "✏️ Custom Workout Builder (1-Tap Lifts, Search &amp; Free-Text)" : "✏️ Quick Add &amp; Live Gap Check"}
         </div>
-        ${!isCustomSession ? `<button class="btn btn-outline btn-xs" onclick="toggleCustomBuilderPanel()">✕ Hide</button>` : `<span class="badge badge-purple">${gap.totalExercises} exercise${gap.totalExercises === 1 ? "" : "s"} in session</span>`}
+        <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+          ${isCustomSession ? `<button class="btn btn-outline btn-xs" style="border-color:rgba(251,191,36,0.75); color:#fde68a;" onclick="loadBasicPresetIntoCustom()">🏋️ Load Basic Strength (Clean)</button>` : ""}
+          <button class="btn btn-outline btn-xs" style="border-color:rgba(248,113,113,0.6); color:#fca5a5;" onclick="startCleanSession(true)" title="Wipe current session completely clean">🧹 Clear All / Start Clean</button>
+          <button class="btn btn-outline btn-xs" onclick="clearPrefilledBoxesInSession()" title="Toggle blank input boxes vs pre-filled last workout numbers">${draft.startBlankNumbers ? "↺ Fill Last Numbers" : "⬜ Blank Input Boxes"}</button>
+          ${!isCustomSession ? `<button class="btn btn-outline btn-xs" onclick="toggleCustomBuilderPanel()">✕ Hide</button>` : `<span class="badge badge-purple">${gap.totalExercises} lift${gap.totalExercises === 1 ? "" : "s"}</span>`}
+        </div>
       </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
-        <input type="text" id="qbFreeTextInput" class="search-input" style="margin-bottom:0; flex:2 1 210px;" placeholder="Type any exercise(s): e.g. Sit-Up, Pendulum Squat 3x8, Cable Row 3x10..." oninput="updateQuickBuilderPreview()" onkeydown="if(event.key==='Enter'){event.preventDefault();addFromQuickBuilderInput();}" />
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+        <input type="text" id="qbFreeTextInput" class="search-input" style="margin-bottom:0; flex:2 1 210px;" placeholder="Search or type e.g. Squats, Bench, Pull ups, RDL, Pendlay Row..." oninput="updateQuickBuilderPreview()" onkeydown="if(event.key==='Enter'){event.preventDefault();addFromQuickBuilderInput();}" />
         <select id="qbSetsSelect" style="width:76px;" onchange="updateQuickBuilderPreview()">
-          <option value="2">2 sets</option>
-          <option value="3" selected>3 sets</option>
-          <option value="4">4 sets</option>
-          <option value="5">5 sets</option>
-          <option value="1">1 set</option>
+          <option value="2" ${prevSetsVal === "2" ? "selected" : ""}>2 sets</option>
+          <option value="3" ${prevSetsVal === "3" ? "selected" : ""}>3 sets</option>
+          <option value="4" ${prevSetsVal === "4" ? "selected" : ""}>4 sets</option>
+          <option value="5" ${prevSetsVal === "5" ? "selected" : ""}>5 sets</option>
+          <option value="1" ${prevSetsVal === "1" ? "selected" : ""}>1 set</option>
         </select>
         <select id="qbTagSelect" style="flex:1 1 135px;" onchange="updateQuickBuilderPreview()" title="Optional muscle group tag for Body Map &amp; Gap Analysis">
           <option value="auto">🎯 Muscle: Auto-Detect</option>
@@ -11221,19 +11547,18 @@ function renderCustomWorkoutBuilder(sessionObj, draft) {
         </select>
         <button class="btn btn-primary btn-sm" onclick="addFromQuickBuilderInput()">+ Add</button>
       </div>
-      <div id="qbDetectPreview" style="font-size:11px; color:var(--muted); margin-bottom:8px;">
-        💡 Type one exercise (e.g. <code>Sit-Up</code> or <code>Cable Row 3x10</code>) or paste a comma-separated list (e.g. <code>Incline DB Bench 3x8, Lat Pulldown 3x10, Sit-Up 3x12</code>).
-      </div>
+      <div id="qbLiveSearchResults" style="display:none; max-height:230px; overflow-y:auto; margin-bottom:7px; border:1px solid rgba(168,85,247,0.55); border-radius:9px; background:rgba(15,23,42,0.97);"></div>
+      <div id="qbDetectPreview" style="font-size:11px; color:var(--muted); margin-bottom:8px;"></div>
 
       <div style="margin-bottom:8px;">
-        <div style="font-size:10px; font-weight:800; color:#d8b4fe; text-transform:uppercase; margin-bottom:4px;">⚡ Saved Free-Text &amp; 1-Tap Staples</div>
-        <div class="chip-row" style="margin-bottom:5px;">${savedChipsHtml}</div>
-        <div class="chip-row">${stapleChipsHtml}</div>
+        <div style="font-size:10px; font-weight:800; color:#fde68a; text-transform:uppercase; margin-bottom:4px;">🏋️ 1-Tap Core Compound Lifts &amp; Staples</div>
+        <div class="chip-row" style="margin-bottom:5px;">${stapleChipsHtml}</div>
+        ${savedChipsHtml ? `<div style="font-size:10px; font-weight:800; color:#d8b4fe; text-transform:uppercase; margin:6px 0 4px;">✏️ Your Saved Free-Text Chips</div><div class="chip-row">${savedChipsHtml}</div>` : ""}
       </div>
 
       <div style="padding-top:8px; border-top:1px solid rgba(168,85,247,0.28);">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
-          <span style="font-size:11px; font-weight:800; color:#93c5fd;">🧭 Live Session Coverage &amp; Gap Analysis (Tap any red/amber pill to add!)</span>
+          <span style="font-size:11px; font-weight:800; color:#93c5fd;">🧭 Live Session Coverage &amp; Gap Analysis (Tap any pill to add!)</span>
           <button class="btn btn-outline btn-xs" style="padding:2px 7px; font-size:10px;" onclick="scrollToBodyMap()">🧍 Full Body Map</button>
         </div>
         <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:6px;">
@@ -11247,6 +11572,12 @@ function renderCustomWorkoutBuilder(sessionObj, draft) {
       </div>
     </div>
   `;
+
+  if (prevTyped) {
+    const newInp = document.getElementById("qbFreeTextInput");
+    if (newInp) newInp.value = prevTyped;
+  }
+  updateQuickBuilderPreview();
 }
 
 function renderExercises() {
@@ -11647,9 +11978,16 @@ function renderQuickAddChips() {
   QUICK_ADD_EXERCISES.forEach(item => {
     const chip = document.createElement("button");
     chip.className = "chip";
-    chip.textContent = "+ " + item.name.split("(")[0].trim();
+    chip.textContent = "+ " + (item.shortLabel || item.name.split("(")[0].trim());
     chip.onclick = () => {
-      addExerciseToSession(item.name, 2, item.defaultReps, item.defaultHold, item.cue);
+      const defs = getSmartExerciseDefaults(item.name);
+      addExerciseToSession(
+        item.name,
+        item.sets || defs.sets,
+        item.defaultReps !== undefined ? item.defaultReps : defs.reps,
+        item.defaultHold !== undefined ? item.defaultHold : defs.hold,
+        item.cue
+      );
       closeAddExerciseModal();
     };
     container.appendChild(chip);
@@ -11662,7 +12000,7 @@ function renderCatalogSearchResults() {
   const container = document.getElementById("catalogSearchResults");
   container.innerHTML = "";
 
-  const savedCustom = getSavedFreeTextExercises().filter(name => !q || name.toLowerCase().includes(q));
+  const savedCustom = getSavedFreeTextExercises().filter(name => !q || scoreExerciseSearchMatch(name, rawQ) > 0);
   const savedLowerSet = new Set(savedCustom.map(n => n.toLowerCase()));
 
   savedCustom.forEach(name => {
@@ -11680,13 +12018,16 @@ function renderCatalogSearchResults() {
     container.appendChild(row);
   });
 
-  const matches = MASTER_CATALOG.filter(name => (!q || name.toLowerCase().includes(q)) && !savedLowerSet.has(name.toLowerCase()));
+  const matches = searchCatalogExercisesSmart(rawQ).filter(name => !savedLowerSet.has(name.toLowerCase()));
   matches.forEach(name => {
+    const defs = getSmartExerciseDefaults(name);
+    const perf = appState.lastByExercise && appState.lastByExercise[name];
+    const perfBadge = perf ? ` <span style="font-size:11px; color:#93c5fd;">(Last: ${escapeHtml(perf.load !== "" ? perf.load : "bw")}×${escapeHtml(perf.reps)})</span>` : "";
     const row = document.createElement("div");
     row.style.cssText = "padding:9px 10px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:13px;";
-    row.innerHTML = `<span>${escapeHtml(name)}</span><span style="color:var(--accent); font-weight:800;">+ Add</span>`;
+    row.innerHTML = `<span>${escapeHtml(name)}${perfBadge}</span><span style="color:var(--accent); font-weight:800; white-space:nowrap; margin-left:8px;">+ Add (${defs.sets}×${defs.reps})</span>`;
     row.onclick = () => {
-      addExerciseToSession(name, 2, "4", "20", "Added from Master Catalog");
+      addExerciseToSession(name, defs.sets, defs.reps, defs.hold, "Added from Exercise Catalog");
       closeAddExerciseModal();
     };
     container.appendChild(row);
@@ -11696,13 +12037,10 @@ function renderCatalogSearchResults() {
   if (rawQ && !hasExact) {
     const ftRow = document.createElement("div");
     ftRow.style.cssText = "padding:10px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:13px; background:rgba(59,130,246,0.12); border-top:1px dashed rgba(59,130,246,0.45);";
-    ftRow.innerHTML = `<span>➕ <b>Add Free-Text Exercise:</b> "${escapeHtml(rawQ)}" <span style="font-size:11px; color:var(--muted);">(auto-saves for 1-tap reuse)</span></span><span style="color:#93c5fd; font-weight:800;">+ Add</span>`;
+    ftRow.innerHTML = `<span>➕ <b>Add Exact Custom Name:</b> "${escapeHtml(rawQ)}" <span style="font-size:11px; color:var(--muted);">(auto-saves for 1-tap reuse)</span></span><span style="color:#93c5fd; font-weight:800;">+ Add</span>`;
     ftRow.onclick = () => {
-      const parsedItems = parseQuickFreeTextLines(rawQ, 3);
-      parsedItems.forEach(it => {
-        saveCustomExerciseToMemory(it.name);
-        addExerciseToSession(it.name, it.sets, it.reps, "", "Custom free-text exercise");
-      });
+      saveCustomExerciseToMemory(rawQ);
+      addExerciseToSession(rawQ, 3, "8", "", "Custom free-text exercise");
       document.getElementById("catalogSearchInput").value = "";
       closeAddExerciseModal();
     };
@@ -11716,14 +12054,14 @@ function addCustomExerciseFromInput() {
   const tagSelect = document.getElementById("customExTagSelect");
   const raw = (nameInput.value || "").trim();
   if (!raw) return;
-  const fallbackSets = parseInt(setsInput.value, 10) || 2;
+  const fallbackSets = parseInt(setsInput.value, 10) || 3;
   const tagVal = tagSelect ? tagSelect.value : "auto";
   const items = parseQuickFreeTextLines(raw, fallbackSets);
   if (items.length === 0) return;
 
   items.forEach(it => {
     saveCustomExerciseToMemory(it.name, { tag: tagVal });
-    addExerciseToSession(it.name, it.sets, it.reps, "", "Custom free-text exercise");
+    addExerciseToSession(it.name, it.sets, it.reps, it.hold || "", "Added to workout");
   });
   nameInput.value = "";
   if (tagSelect) tagSelect.value = "auto";
@@ -11737,10 +12075,11 @@ function addExerciseToSession(name, setsCount, defaultReps, defaultHold, cue, fo
     saveCustomExerciseToMemory(cleanName);
   }
   const draft = ensureSessionDraft();
+  draft.updatedDay = getTodayIso();
   const phaseObj = WORKOUT_TEMPLATES[appState.phase] || WORKOUT_TEMPLATES["1a"];
   const sessionObj = phaseObj.sessions[appState.sessionId] || Object.values(phaseObj.sessions)[0];
   const posSelect = document.getElementById("addExPositionSelect");
-  const posMode = forcedPosMode || (posSelect ? posSelect.value : "next_up");
+  const posMode = forcedPosMode || (posSelect ? posSelect.value : (sessionObj.id === "custom_workout" ? "bottom" : "next_up"));
 
   // Measure Next-Up index BEFORE un-skipping/adding so it lands right after the last done/skipped exercise!
   const orderedBefore = getOrderedSessionExercises(sessionObj, draft);
@@ -11753,18 +12092,23 @@ function addExerciseToSession(name, setsCount, defaultReps, defaultHold, cue, fo
   const existsInMain = sessionObj.exercises.some(e => e.name === cleanName);
   const existsInCustom = draft.customExercises.some(e => e.name === cleanName);
 
+  const defs = getSmartExerciseDefaults(cleanName);
+  const effSets = setsCount || defs.sets || 3;
+  const effReps = (defaultReps !== undefined && defaultReps !== null && defaultReps !== "") ? defaultReps : defs.reps;
+  const effHold = (defaultHold !== undefined && defaultHold !== null) ? defaultHold : defs.hold;
+
   if (!existsInMain && !existsInCustom) {
     draft.customExercises.push({
       name: cleanName,
       pair: "Added",
-      sets: setsCount || 2,
-      defaultReps: defaultReps || "",
-      defaultHold: defaultHold || "",
+      sets: effSets,
+      defaultReps: effReps,
+      defaultHold: effHold,
       cue: cue || "Added to today's workout"
     });
-  } else if (draft.setsData[cleanName] && draft.setsData[cleanName].some(s => s && s.done)) {
+  } else if (draft.setsData[cleanName]) {
     const last = draft.setsData[cleanName][draft.setsData[cleanName].length - 1] || { load: "", reps: "", hold: "" };
-    draft.setsData[cleanName].push({ load: last.load ?? "", reps: last.reps ?? "", hold: last.hold ?? "", done: false });
+    draft.setsData[cleanName].push({ load: draft.startBlankNumbers ? "" : (last.load ?? ""), reps: draft.startBlankNumbers ? "" : (last.reps ?? ""), hold: draft.startBlankNumbers ? "" : (last.hold ?? ""), done: false });
   }
 
   // Place at requested position in current workout order (Next Up, Top, or Bottom)
@@ -11786,7 +12130,7 @@ function addExerciseToSession(name, setsCount, defaultReps, defaultHold, cue, fo
   renderBodyCoverageMap();
   const finalList = getOrderedSessionExercises(sessionObj, draft);
   const slotNum = finalList.findIndex(e => e.name === cleanName) + 1;
-  showToast(`Added "${cleanName.split("(")[0].trim()}" at #${slotNum || finalList.length}`);
+  showToast(`Added "${cleanName.split("(")[0].trim()}" (#${slotNum || finalList.length})`);
 }
 
 // ============================================================================
@@ -12657,13 +13001,81 @@ async function pullStateFromSheet(isInitialStartup) {
   }
 }
 
-function resetCurrentSessionDraft() {
-  if (!confirm("Reset unchecked/draft edits for this session back to previous workout numbers?")) return;
+function startCleanSession(skipConfirm) {
   const key = getSessionKey();
+  const draft = appState.drafts && appState.drafts[key];
+  const hasCheckedToday = draft && draft.updatedDay === getTodayIso() && Object.values(draft.setsData || {}).some(arr => Array.isArray(arr) && arr.some(s => s && s.done));
+  if (!skipConfirm && hasCheckedToday) {
+    if (!confirm("Clear today's checked sets & custom items in this workout and start completely clean?")) return;
+  }
   delete appState.drafts[key];
+  if (appState.workoutStartedAtMs) {
+    appState.workoutStartedAtMs = 0;
+    appState.workoutStartClockStr = "";
+  }
   saveDraftState();
   renderAll();
-  showToast("Session reset to previous workout numbers");
+  showToast(appState.sessionId === "custom_workout" ? "🧹 Custom workout cleared — clean blank canvas!" : "🧹 Started clean workout session!");
+}
+
+function clearPrefilledBoxesInSession() {
+  const draft = ensureSessionDraft();
+  const nextBlank = !draft.startBlankNumbers;
+  draft.startBlankNumbers = nextBlank;
+  draft.updatedDay = getTodayIso();
+  Object.keys(draft.setsData || {}).forEach(exName => {
+    const arr = draft.setsData[exName] || [];
+    arr.forEach(s => {
+      if (s && !s.done) {
+        if (nextBlank) {
+          s.load = "";
+          s.reps = "";
+          s.hold = "";
+        }
+      }
+    });
+    if (!nextBlank && arr.every(s => !s.done)) {
+      delete draft.setsData[exName];
+    }
+  });
+  saveDraftState();
+  renderAll();
+  showToast(nextBlank
+    ? "⬜ Cleared pre-filled boxes — fresh empty inputs ('Last:' still shown above each lift)!"
+    : "↺ Restored previous workout numbers into unchecked boxes");
+}
+
+function loadBasicPresetIntoCustom() {
+  appState.sessionId = "custom_workout";
+  const key = getSessionKey();
+  appState.drafts[key] = {
+    customExercises: [
+      { name: "Barbell Back Squat (Low-Bar or High-Bar)", pair: "1 — Squat", sets: 3, defaultReps: "5", defaultHold: "", cue: "3×5 @ RPE 6–7.5 (or tap ⇄ Alt for ATG Squat / Front Squat)" },
+      { name: "Barbell Flat Bench Press (Paused)", pair: "2 — Bench", sets: 3, defaultReps: "5", defaultHold: "", cue: "3×5 @ RPE 6–7.5 (or tap ⇄ Alt for Deep DB Bench / Deep Dip)" },
+      { name: "Weighted Pull-Up / Chin-Up", pair: "3 — Pull-Up", sets: 3, defaultReps: "5", defaultHold: "", cue: "3×3–6 @ RPE 6–7.5 (full dead-hang reset)" },
+      { name: "Wide-Stance Deficit RDL or Seated Pancake Good Morning", pair: "4 — Hinge", sets: 3, defaultReps: "6", defaultHold: "", cue: "3×5–8 Barbell RDL / Deficit RDL (or tap ⇄ Alt for Conventional Deadlift)" },
+      { name: "Barbell Pendlay Row (Strict Dead-Stop from Floor)", pair: "5 — Row / OHP", sets: 3, defaultReps: "6", defaultHold: "", cue: "3×5–8 Row (or tap ⇄ Alt for Strict Barbell OHP / DB Row)" }
+    ],
+    setsData: {},
+    variants: {},
+    expandedDone: {},
+    skippedToday: {},
+    skippedRestToday: {},
+    selectedAlt: {},
+    openAltPicker: {},
+    altFilterTab: {},
+    openMovePicker: {},
+    exerciseOrder: null,
+    startBlankNumbers: true,
+    updatedDay: getTodayIso()
+  };
+  saveDraftState();
+  renderAll();
+  showToast("🏋️ Loaded clean Basic Strength lineup (with blank input boxes)!");
+}
+
+function resetCurrentSessionDraft() {
+  startCleanSession(false);
 }
 
 function renderHistory() {
