@@ -802,6 +802,7 @@
   </div>
   <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
     <button class="btn btn-success btn-sm" id="installPwaBtn" style="display:none;" onclick="triggerPwaInstall()">📲 Install</button>
+    <button class="btn btn-outline btn-sm" style="border-color:rgba(52,211,153,0.8); color:#6ee7b7;" onclick="selectSession('spine_posture')" title="Spine & Posture Reset: Thoracic, Psoas, Trap-3 & Anti-Swayback w/ Per-Side Extra Sets (~35m)">🦴 Spine</button>
     <button class="btn btn-outline btn-sm" style="border-color:rgba(251,191,36,0.75); color:#fde68a;" onclick="selectSession('basic_strength')" title="Basic Compound Strength: Squat, Bench, Pull-Up + Hinge, Row & Core (~40m)">🏋️ Basic</button>
     <button class="btn btn-success btn-sm" onclick="selectSession('upper_lowerflex_combo')" title="Upper Strength (Horizontal Pull First) + Lower Flexibility & Forgotten Gaps Combo">💪+🧘 Upper/Flex</button>
     <button class="btn btn-amber btn-sm" onclick="selectSession('quick_fullbody')" title="30-40 Min All-Superset Full-Body (Strength-Mobility)">⚡ Quick 35m</button>
@@ -2222,11 +2223,11 @@ const LOCATION_SUBSTITUTIONS = {
 
 
 // ============================================================================
-// 1B. QUICK & DIRTY 30-40 MIN FULL-BODY SUPERSET SESSION (ADDED TO ALL PHASES)
+// 1B. QUICK 30-40 MIN FULL-BODY SUPERSET SESSION (ADDED TO ALL PHASES)
 // ============================================================================
 const QUICK_FULLBODY_SESSION = {
   id: "quick_fullbody",
-  name: "⚡ Quick & Dirty Full-Body (30–40m • All Supersets • High-Mobility)",
+  name: "⚡ Quick Full-Body (30–40m • All Supersets • High-Mobility)",
   category: "Tendon & Mobility (Upper)",
   legHeavy: true,
   warmups: [
@@ -2324,11 +2325,11 @@ const QUICK_FULLBODY_SESSION = {
 };
 
 // ============================================================================
-// 1B-2. QUICK & DIRTY 35-40 MIN MOBILITY-STRENGTH SESSION (FLEXIBILITY-FIRST PNF)
+// 1B-2. QUICK 35-40 MIN MOBILITY-STRENGTH SESSION (FLEXIBILITY-FIRST PNF)
 // ============================================================================
 const QUICK_MOBILITY_SESSION = {
   id: "quick_mobility",
-  name: "🧘⚡ Quick & Dirty Mobility-Strength (35–40m • Flexibility-First PNF)",
+  name: "🧘⚡ Quick Mobility-Strength (35–40m • Flexibility-First PNF)",
   category: "Dedicated Mobility",
   legHeavy: false,
   warmups: [
@@ -2656,11 +2657,11 @@ const UPPER_LOWERFLEX_COMBO_SESSION = {
 };
 
 // ============================================================================
-// 1D. BASIC COMPOUND STRENGTH ("BASIC BITCH" — SQUAT, BENCH, PULL-UP + HINGE & ROW)
+// 1D. BASIC COMPOUND STRENGTH (SFW — SQUAT, BENCH, PULL-UP + HINGE & ROW)
 // ============================================================================
 const BASIC_STRENGTH_SESSION = {
   id: "basic_strength",
-  name: "🏋️ Basic Strength (\"Basic Bitch\" — Squat, Bench, Pull-Up + Hinge & Row, ~40m)",
+  name: "🏋️ Basic Strength (Squat, Bench, Pull-Up + Hinge & Row, ~40m)",
   category: "Max Strength (Barbell & Weighted)",
   legHeavy: true,
   warmups: [
@@ -2730,7 +2731,101 @@ const BASIC_STRENGTH_SESSION = {
   ]
 };
 
+// ============================================================================
+// 1E. SPINE & POSTURE RESET (THORACIC, PSOAS, LOWER TRAPS & ANTI-SWAYBACK + ASYMMETRY EXTRA SETS)
+// ============================================================================
+const SPINE_POSTURE_SESSION = {
+  id: "spine_posture",
+  name: "🦴 Spine & Posture Reset (Thoracic, Psoas & Erectors, ~35m)",
+  category: "Dedicated Mobility",
+  legHeavy: false,
+  warmups: [
+    {
+      name: "Cat-Cow Segmental Waves + World's Greatest Stretch (Lunge + Thoracic Reach)",
+      pair: "Primer (+1 RIGHT Twist)",
+      sets: 2,
+      defaultReps: "5/side (+1 Right)",
+      cue: "🎯 +1 EXTRA SIDE = RIGHT THORACIC ROTATION: Start w/ Side-Lying Open Book (lie on Left side, open Right arm 5 breaths) + World's Greatest Stretch doing +1 extra set rotating RIGHT arm skyward while expanding right back ribs."
+    }
+  ],
+  exercises: [
+    {
+      name: "Bench Butcher's Block Thoracic & Lat PNF (Elbows on Bench w/ Stick)",
+      pair: "Pair A1 (T4–T9 Unlock)",
+      sets: 2,
+      defaultReps: "3 PNF cycles",
+      defaultHold: "60",
+      cue: "Bilateral (Right-Rib Breath Bias): Kneel w/ elbows on bench & ribs tucked (locks lumbar spine so T4–T9 must extend!) -> 3 PNF cycles (8s elbow press -> 20s chest/armpit sink). Tap ⇄ Alt for Lumbar-Blocked Thoracic Meltdown.",
+      holdCue: "🎯 Asymmetry Focus: Keep 50/50 elbow weight and breathe wide into your RIGHT mid/back ribs on every exhale sink"
+    },
+    {
+      name: "Upright Wall Couch Stretch (Strict PPT Bias)",
+      pair: "Pair A2 (+1 LEFT Hip)",
+      sets: 3,
+      defaultReps: "3 PNF/side",
+      defaultHold: "60",
+      cue: "🎯 +1 EXTRA SET (Set 3) = LEFT KNEE DOWN (Left back foot on wall/bench, Right foot forward): Releases left iliopsoas pulling your left hemipelvis into anterior tilt. Grow tall via back extensors + un-grip front abs on 6–8s exhales.",
+      holdCue: "Sets 1–2: Both sides (60s/side) • Set 3: LEFT knee down only (+1 priority set)"
+    },
+    {
+      name: "Seated 90/90 Rear-Hip Internal Rotation Lift-Offs & Hold",
+      pair: "Block B (+1 LEFT Rear Hip)",
+      sets: 3,
+      defaultReps: "6–8 + 15s",
+      defaultHold: "15",
+      cue: "🎯 +1 EXTRA SET (Set 3) = LEFT LEG IN BACK (Right shin in front, Left trail leg out to side/back lifting Left ankle/shin): Restores deep left-hip internal rotation so your lower/mid spine stops twisting. (Tap ⇄ Alt for Bench Pigeon w/ Left shin on bench).",
+      holdCue: "Sets 1–2: Both sides • Set 3: LEFT trail leg only (15–20s active IR hover, zero torso lean)"
+    },
+    {
+      name: "Feet-Elevated Inverted Row (Rings or Bar)",
+      pair: "Pair C1 (Scapular Glide)",
+      sets: 2,
+      defaultReps: "6–8",
+      defaultHold: "15",
+      cue: "Bilateral (Right Scapula Focus): Easy/moderate angle — let your RIGHT shoulder blade protract fully forward for 3s at bottom (releases knotted right rhomboid), then pull both blades back smoothly without right upper-trap shrug.",
+      holdCue: "Final Rep: 15s symmetric retracted hold + 15s relaxed protracted bottom hang"
+    },
+    {
+      name: "Incline Prone Trap-3 Y-Raise (Dumbbell or Cable)",
+      pair: "Pair C2 (+1 RIGHT Arm)",
+      sets: 3,
+      defaultReps: "5 + 15s hold",
+      defaultHold: "15",
+      cue: "🎯 +1 EXTRA SET (Set 3) = RIGHT ARM ONLY (1.25–2.5 kg or unloaded thumb-up Y): Wakes up your right lower trap (Trap-3) so it holds the right scapula cleanly against T5–T9 and takes the spasming right rhomboid/erectors off overtime.",
+      holdCue: "Sets 1–2: Both arms • Set 3: RIGHT arm only (3s lift -> 15–20s overhead Y-hold, shoulder away from ear)"
+    },
+    {
+      name: "Back Extension + Isometric Sørensen Hold (Roman Chair / Prone Arch)",
+      pair: "Pair D1 (Spinal Erectors)",
+      sets: 2,
+      defaultReps: "4 + 40s hold",
+      defaultHold: "40",
+      cue: "Bilateral Anti-Swayback Engine: 4 slow hinged reps + 35–45s horizontal Sørensen hold. Keep sternum dead-center (zero right rib twist) and front abs relaxed/breathable.",
+      holdCue: "Hold: 35–45s horizontal stack with slow 360° back-rib breathing"
+    },
+    {
+      name: "Strict Side Plank (Short-Lever -> Full Isometric Hold)",
+      pair: "Pair D2 (+1 LEFT Lateral Chain)",
+      sets: 3,
+      defaultReps: "25–30s",
+      defaultHold: "25",
+      cue: "🎯 +1 EXTRA SET (Set 3) = LEFT LATERAL CHAIN! • Side Plank: LEFT ELBOW DOWN (+1 set) — fires left glute med/obliques & lengthens right mid-back. • If ⇄ Alt to Suitcase Carry: WEIGHT IN RIGHT HAND (+1 walk, loads left core!). • If Pallof Press: BAND FROM LEFT SIDE (+1 set).",
+      holdCue: "Sets 1–2: Both sides • Set 3: LEFT elbow down (or Suitcase Carry in RIGHT hand)"
+    },
+    {
+      name: "3-Angle Deficit Jefferson Curl (Center; 45° Rotated Unloaded/Removed)",
+      pair: "Closer (Center Segmental)",
+      sets: 2,
+      defaultReps: "5",
+      defaultHold: "25",
+      cue: "Always last — CENTER ANGLE ONLY (skip 45° rotated angles!), unloaded or 5–10 kg max: 5s vertebra-by-vertebra curl down & up to un-fuse T4–T10.",
+      holdCue: "Rep 5: 20–25s relaxed bottom hang breathing wide into your RIGHT mid-back"
+    }
+  ]
+};
+
 Object.keys(WORKOUT_TEMPLATES).forEach(pk => {
+  WORKOUT_TEMPLATES[pk].sessions["spine_posture"] = JSON.parse(JSON.stringify(SPINE_POSTURE_SESSION));
   WORKOUT_TEMPLATES[pk].sessions["basic_strength"] = JSON.parse(JSON.stringify(BASIC_STRENGTH_SESSION));
   WORKOUT_TEMPLATES[pk].sessions["quick_fullbody"] = JSON.parse(JSON.stringify(QUICK_FULLBODY_SESSION));
   if (!WORKOUT_TEMPLATES[pk].rotationOrder.includes("quick_fullbody")) {
@@ -7608,7 +7703,18 @@ function mergeWorkoutExercisesIntoRecord(existingExercises, newExercises) {
   return merged;
 }
 
+function sanitizeSfwTitle(str) {
+  return String(str || "")
+    .replace(/\(\s*"?Basic Bitch"?\s*[—–-]\s*/gi, "(")
+    .replace(/\(\s*"?Basic Bitch"?\s*$/gi, "")
+    .replace(/"?Basic Bitch"?\s*[—–-]?\s*/gi, "")
+    .replace(/Quick\s*&\s*Dirty/gi, "Quick")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 function getStravaSportTypeForSession(sessionId, category) {
+  if (sessionId === "spine_posture") return "WeightTraining";
   if (category === "Dedicated Mobility") return "Yoga";
   if (sessionId === "skill_sweep" || sessionId === "outdoor_combo") return "Workout";
   return "WeightTraining";
@@ -7616,8 +7722,9 @@ function getStravaSportTypeForSession(sessionId, category) {
 
 function buildStravaSummaryFromLoggedWorkout(rec) {
   const locStr = rec.location === "home_gym" ? "Home Gym" : (rec.location === "outdoor_gym" ? "Outdoor Gym" : "Full Gym");
+  const sfwSessionName = sanitizeSfwTitle(rec.sessionName || "Workout");
   const lines = [];
-  lines.push(sanitizeForStravaText(`${(rec.phaseLabel || "Phase 1a").split("—")[0].trim()} • ${rec.sessionName || "Workout"}`));
+  lines.push(sanitizeForStravaText(`${(rec.phaseLabel || "Phase 1a").split("—")[0].trim()} • ${sfwSessionName}`));
   lines.push(sanitizeForStravaText(`Location: ${locStr} • ${normalizeRpeForSheet(rec.rpe || appState.defaultRpe)}`));
   if (rec.durationSec && rec.durationSec > 0) {
     lines.push(`⏱️ Workout Duration: ${formatDurationHuman(rec.durationSec)}`);
@@ -7632,13 +7739,13 @@ function buildStravaSummaryFromLoggedWorkout(rec) {
 
   const durationSec = rec.durationSec && rec.durationSec > 0 ? rec.durationSec : 40 * 60;
   const elapsedMin = Math.max(5, Math.min(240, Math.round(durationSec / 60)));
-  const cleanSessName = sanitizeForStravaText((rec.sessionName || "Workout").replace(/^[^:]+:\s*/, "").split("—")[0].trim());
+  const cleanSessName = sanitizeForStravaText(sfwSessionName.replace(/^[^:]+:\s*/, "").split("—")[0].replace(/\(\s*$/, "").trim());
 
   return {
     workoutKey: rec.workoutKey,
     workoutDate: rec.workoutDate,
     sessionId: rec.sessionId,
-    name: `🏔️ ${cleanSessName}`,
+    name: cleanSessName.startsWith("🏔️") ? cleanSessName : `🏔️ ${cleanSessName}`,
     sport_type: getStravaSportTypeForSession(rec.sessionId, rec.category),
     durationMin: elapsedMin,
     elapsedSec: durationSec,
@@ -7654,7 +7761,7 @@ function buildCombinedDayStravaSummary(dayIso, dayRecords) {
 
   sorted.forEach((rec, idx) => {
     totalSec += (rec.durationSec && rec.durationSec > 0) ? rec.durationSec : 0;
-    const sClean = (rec.sessionName || "Session").replace(/^[^:]+:\s*/, "").split("—")[0].trim();
+    const sClean = sanitizeSfwTitle(rec.sessionName || "Session").replace(/^[^:]+:\s*/, "").split("—")[0].replace(/\(\s*$/, "").trim();
     shortNames.push(sClean);
     if (idx > 0) lines.push("");
     const durTag = rec.durationSec > 0 ? ` (${formatDurationHuman(rec.durationSec)})` : "";
@@ -9808,11 +9915,11 @@ function computeRecommendation() {
   const phaseObj = WORKOUT_TEMPLATES[appState.phase] || WORKOUT_TEMPLATES["1a"];
   const baseRot = appState.phase === "1a"
     ? ["lower_1a", "upper_1a", "long_run", "skill_sweep", "mobility"]
-    : phaseObj.rotationOrder.filter(sid => sid !== "quick_fullbody" && sid !== "basic_strength" && sid !== "quick_mobility" && sid !== "floor_hang" && sid !== "custom_workout" && sid !== "upper_lowerflex_combo");
+    : phaseObj.rotationOrder.filter(sid => sid !== "quick_fullbody" && sid !== "basic_strength" && sid !== "spine_posture" && sid !== "quick_mobility" && sid !== "floor_hang" && sid !== "custom_workout" && sid !== "upper_lowerflex_combo");
   const sessions = phaseObj.sessions;
 
   const workoutEntries = appState.history.filter(h => h.type === "workout" && h.sessionId);
-  const adHocIds = new Set(["custom_workout", "basic_strength", "quick_fullbody", "quick_mobility", "floor_hang", "upper_lowerflex_combo", "outdoor_combo", "home_catchup"]);
+  const adHocIds = new Set(["custom_workout", "basic_strength", "spine_posture", "quick_fullbody", "quick_mobility", "floor_hang", "upper_lowerflex_combo", "outdoor_combo", "home_catchup"]);
   const lastRotWorkout = [...workoutEntries].reverse().find(h => !adHocIds.has(h.sessionId)) || (workoutEntries.length > 0 ? workoutEntries[workoutEntries.length - 1] : null);
 
   const recentHighLegActivity = appState.history.slice(-3).reverse().find(h =>
@@ -9874,6 +9981,14 @@ function renderRecommendationAndRotation() {
     altBtn.onclick = () => selectSession(rec.altId);
     btnContainer.appendChild(altBtn);
   }
+
+  const spineBtn = document.createElement("button");
+  spineBtn.className = "btn btn-outline btn-sm";
+  spineBtn.style.borderColor = "rgba(52,211,153,0.8)";
+  spineBtn.style.color = "#6ee7b7";
+  spineBtn.textContent = "🦴 Spine & Posture Reset (~35m)";
+  spineBtn.onclick = () => selectSession("spine_posture");
+  btnContainer.appendChild(spineBtn);
 
   const basicBtn = document.createElement("button");
   basicBtn.className = "btn btn-outline btn-sm";
@@ -10141,6 +10256,7 @@ function renderLocationBanner() {
       <div style="font-weight:700; color:#93c5fd; margin-bottom:4px;">🏠 Home Gym Mode Active (Low Ceiling • No DBs • No Dip Spot • No Wide Wall)</div>
       <div style="margin-bottom:6px;">Exercises below show automatic Home Gym substitutions (Sots/Z-Press, Bench Step-Down, Barbell/Plate/Band loads, Close-Grip Bench/Deficit Push-Up, Captains of Crush, Stationary Bike).</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-outline btn-xs" style="border-color:rgba(52,211,153,0.75); color:#6ee7b7;" onclick="selectSession('spine_posture')">🦴 Spine &amp; Posture Reset</button>
         <button class="btn btn-success btn-xs" onclick="selectSession('upper_lowerflex_combo')">💪+🧘 Upper Strength + Lower Flex Combo</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(168,85,247,0.7); color:#d8b4fe;" onclick="selectSession('quick_mobility')">🧘⚡ Quick Mobility-Strength (35–40m)</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(56,189,248,0.65); color:#7dd3fc;" onclick="selectSession('floor_hang')">🛋️ Floor Hang (5–15m)</button>
@@ -10157,6 +10273,7 @@ function renderLocationBanner() {
       <div style="margin-bottom:6px;">Elite for Pull-Ups, Dips, Rows, Muscle-Up work, Rope/TRX, Pistol/Sissy Squats, Step-Ups & Planks. Want to combine Upper & BW Lower in one trip and save the 3 Barbell/GHR hinges for a 15-min Home catch-up?</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button class="btn btn-success btn-xs" onclick="selectSession('outdoor_combo')">🌳 Load Outdoor Full-Body Combo (Upper + BW Lower)</button>
+        <button class="btn btn-outline btn-xs" style="border-color:rgba(52,211,153,0.75); color:#6ee7b7;" onclick="selectSession('spine_posture')">🦴 Spine &amp; Posture Reset</button>
         <button class="btn btn-primary btn-xs" onclick="selectSession('upper_lowerflex_combo')">💪+🧘 Upper Strength + Lower Flex Combo</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(168,85,247,0.7); color:#d8b4fe;" onclick="selectSession('quick_mobility')">🧘⚡ Quick Mobility-Strength (35–40m)</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(56,189,248,0.65); color:#7dd3fc;" onclick="selectSession('floor_hang')">🛋️ Floor Hang (5–15m)</button>
@@ -10172,8 +10289,9 @@ function renderLocationBanner() {
       <div style="font-weight:700; color:#d8b4fe; margin-bottom:4px;">🏢 Full Gym Mode Active — Prioritizing Dumbbells, Roman Chair Back Ext & Cables</div>
       <div style="margin-bottom:6px;">Automatically upgrades exercises to use equipment you don't have at Home/Outdoors: <b>Deep DB Bench Press</b>, <b>Seated Deep DB Shoulder Press</b>, <b>Incline DB Stretch Curl</b>, <b>DB Pullover</b>, <b>DB Trap-3 Y-Raise</b>, <b>Heavy DB ATG Split/Cossack Squat</b> & <b>45° Roman Chair Back Extension</b>. Missing equipment (like no GHR)? Tap <b>⇄ Alt</b> on any card!</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-outline btn-xs" style="border-color:rgba(52,211,153,0.75); color:#6ee7b7;" onclick="selectSession('spine_posture')">🦴 Spine &amp; Posture Reset</button>
         <button class="btn btn-success btn-xs" onclick="selectSession('upper_lowerflex_combo')">💪+🧘 Upper Strength + Lower Flex Combo</button>
-        <button class="btn btn-amber btn-xs" onclick="selectSession('quick_fullbody')">⚡ Open 30–40m Quick & Dirty Full-Body (All Supersets)</button>
+        <button class="btn btn-amber btn-xs" onclick="selectSession('quick_fullbody')">⚡ Open 30–40m Quick Full-Body (All Supersets)</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(168,85,247,0.7); color:#d8b4fe;" onclick="selectSession('quick_mobility')">🧘⚡ Quick Mobility-Strength (35–40m • PNF)</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(56,189,248,0.65); color:#7dd3fc;" onclick="selectSession('floor_hang')">🛋️ Floor Hang (5–15m)</button>
         <button class="btn btn-outline btn-xs" style="border-color:rgba(45,212,191,0.55); color:#5eead4;" onclick="openCustomWorkoutSession()">✏️ Custom Free-Text Workout (+ Gap Analysis)</button>
@@ -13093,7 +13211,7 @@ function renderHistory() {
       : "";
     div.innerHTML = `
       <div>
-        <div style="font-weight:700; color:#fff;">${escapeHtml(item.date)} — ${escapeHtml(item.title)}</div>
+        <div style="font-weight:700; color:#fff;">${escapeHtml(item.date)} — ${escapeHtml(sanitizeSfwTitle(item.title))}</div>
         <div style="font-size:12px; color:var(--muted);">${escapeHtml(item.summary)}</div>
       </div>
       <div style="display:flex; gap:4px; align-items:center; align-self:flex-start; flex-wrap:wrap;">
